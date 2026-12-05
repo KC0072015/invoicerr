@@ -1127,7 +1127,8 @@
           "it": "Tribunale del registro: {registerCourt}, KRS n. {krsNumber}",
           "pl": "Sąd rejestrowy: {registerCourt}, KRS {krsNumber}",
           "de": "Registergericht: {registerCourt}, KRS-Nr. {krsNumber}",
-          "pt": "Tribunal de registo: {registerCourt}, KRS n.º {krsNumber}"
+          "pt": "Tribunal de registo: {registerCourt}, KRS n.º {krsNumber}",
+          "zh-Hant": "登記法院：{registerCourt}，KRS 編號：{krsNumber}"
         },
         "provenance": {
           "kind": "legal",
@@ -1147,7 +1148,8 @@
           "it": "Capitale sociale {shareCapital}",
           "pl": "Kapitał zakładowy {shareCapital}",
           "de": "Stammkapital {shareCapital}",
-          "pt": "Capital social {shareCapital}"
+          "pt": "Capital social {shareCapital}",
+          "zh-Hant": "股本：{shareCapital}"
         },
         "provenance": {
           "kind": "legal",
@@ -1167,7 +1169,8 @@
           "it": "Tribunale del registro: {registerCourt}, KRS n. {krsNumber}",
           "pl": "Sąd rejestrowy: {registerCourt}, KRS {krsNumber}",
           "de": "Registergericht: {registerCourt}, KRS-Nr. {krsNumber}",
-          "pt": "Tribunal de registo: {registerCourt}, KRS n.º {krsNumber}"
+          "pt": "Tribunal de registo: {registerCourt}, KRS n.º {krsNumber}",
+          "zh-Hant": "登記法院：{registerCourt}，KRS 編號：{krsNumber}"
         },
         "provenance": {
           "kind": "legal",
@@ -1187,7 +1190,8 @@
           "it": "Capitale sociale {shareCapital}, capitale versato {paidUpCapital}",
           "pl": "Kapitał zakładowy {shareCapital}, kapitał wpłacony {paidUpCapital}",
           "de": "Grundkapital {shareCapital}, eingezahltes Kapital {paidUpCapital}",
-          "pt": "Capital social {shareCapital}, capital realizado {paidUpCapital}"
+          "pt": "Capital social {shareCapital}, capital realizado {paidUpCapital}",
+          "zh-Hant": "股本：{shareCapital}，實繳股本：{paidUpCapital}"
         },
         "provenance": {
           "kind": "legal",
@@ -1207,7 +1211,8 @@
           "it": "Tribunale del registro: {registerCourt}, KRS n. {krsNumber}",
           "pl": "Sąd rejestrowy: {registerCourt}, KRS {krsNumber}",
           "de": "Registergericht: {registerCourt}, KRS-Nr. {krsNumber}",
-          "pt": "Tribunal de registo: {registerCourt}, KRS n.º {krsNumber}"
+          "pt": "Tribunal de registo: {registerCourt}, KRS n.º {krsNumber}",
+          "zh-Hant": "登記法院：{registerCourt}，KRS 編號：{krsNumber}"
         },
         "provenance": {
           "kind": "legal",
@@ -1227,7 +1232,8 @@
           "it": "Capitale azionario (kapitał akcyjny) {shareholdersCapital}",
           "pl": "Kapitał akcyjny {shareholdersCapital}",
           "de": "Aktienkapital (kapitał akcyjny) {shareholdersCapital}",
-          "pt": "Capital acionista (kapitał akcyjny) {shareholdersCapital}"
+          "pt": "Capital acionista (kapitał akcyjny) {shareholdersCapital}",
+          "zh-Hant": "股本（kapitał akcyjny）：{shareholdersCapital}"
         },
         "provenance": {
           "kind": "legal",

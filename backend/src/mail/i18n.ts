@@ -7,14 +7,14 @@ import type { i18n as I18nInstance, TFunction } from 'i18next';
 import { resolveDefaultLocale } from '@/modules/documents/rendering/language/default-locale';
 import {
   DEFAULT_RENDER_LANGUAGE,
-  isSupportedRenderLanguage,
+  normalizeRenderLanguage,
   RenderLanguage,
   SUPPORTED_RENDER_LANGUAGES,
 } from '@/modules/documents/rendering/language/supported-languages';
 
 /**
  * System-mail translations — a SINGLE i18next namespace ('mails') shared by every mail this
- * application sends, loaded for the exact six languages `rendering/language` already carries PDF/
+ * application sends, loaded for the languages `rendering/language` already carries PDF/
  * email-default strings for (`SUPPORTED_RENDER_LANGUAGES`, reused rather than duplicated: a language
  * this render layer does not know is not a language a mail should claim to know either).
  *
@@ -30,18 +30,15 @@ import {
  * (`vat-rates/data/all.ts`, `country-policy/data/all.ts`): `fs.readFileSync` + `JSON.parse` against
  * `nest-cli.json`'s own `**\/*.json` asset-copy rule, so a translation edit is a data change, never a
  * TypeScript one. Unlike those catalogs the language list here is NOT discovered from the directory —
- * `SUPPORTED_RENDER_LANGUAGES` is the single source of truth for which six languages this whole
- * product knows, so a stray extra folder under `locales/` would silently never be loaded rather than
- * silently becoming a seventh supported language nothing else in the app agrees exists.
+ * `SUPPORTED_RENDER_LANGUAGES` is the single source of truth for which languages this whole
+ * product supports. An extra folder under `locales/` does not add a supported language on its own.
  *
  * ## Why no `i18next-fs-backend`
  *
  * That plugin exists to load translation files LAZILY, on first use, from disk on every request — the
  * dynamic per-country catalogs in this codebase already prove that pattern is right for hundreds of
- * KB of rarely-touched legal data, but a mail catalog is read on every single send. Loading all six
- * (tiny) files once, synchronously, at module import time (`initAsync: false` makes `.init()`
- * resolve before this module finishes evaluating, so `mailT` never has to await anything) means
- * sending a mail is zero extra I/O, ever.
+ * KB of rarely-touched legal data, but mail translations are used on every send. Load the small
+ * catalogs once, synchronously, on first use so subsequent calls perform no catalog I/O.
  */
 const MAILS_NAMESPACE = 'mails';
 
@@ -84,17 +81,6 @@ function getInstance(): I18nInstance {
   return created;
 }
 
-/** Case-insensitive, whitespace-tolerant normalization — the exact same private convention
- *  `resolve-recipient-language.ts` already applies to a raw, possibly differently-cased stored value
- *  before checking it against `SUPPORTED_RENDER_LANGUAGES`. Not shared code (that file's own `normalize`
- *  is private to it) because the two callers resolve a DIFFERENT pair of inputs — a client/company
- *  language pair there, a single raw language here — and duplicating four lines is cheaper than
- *  exporting a helper whose only job is to be reused by exactly two call sites in different modules. */
-function normalize(value: string | null | undefined): string | undefined {
-  const trimmed = value?.trim().toLowerCase();
-  return trimmed ? trimmed : undefined;
-}
-
 /**
  * Resolve a raw, possibly-unsupported language into one `RenderLanguage` this catalog actually
  * carries strings for, then return an i18next `t` PERMANENTLY fixed to it (`getFixedT`) — every call
@@ -113,13 +99,9 @@ function normalize(value: string | null | undefined): string | undefined {
  * of `mailT` goes through one: `CompanyMailSettingsService#sendTest`'s own `language` parameter is
  * optional and reaches `mailT` unresolved when omitted. Consulting `DEFAULT_LOCALE` again here for an
  * ALREADY-resolved value (the overwhelming majority of calls) is a no-op — `resolved` from either
- * resolver is always one of `SUPPORTED_RENDER_LANGUAGES` already, so `isSupportedRenderLanguage`
- * below is true before this fallback is ever reached.
+ * resolver is already a canonical catalog key.
  */
 export function mailT(language: string | null | undefined): TFunction {
-  const normalized = normalize(language);
-  const resolved = isSupportedRenderLanguage(normalized)
-    ? normalized
-    : (resolveDefaultLocale() ?? DEFAULT_RENDER_LANGUAGE);
+  const resolved = normalizeRenderLanguage(language) ?? resolveDefaultLocale() ?? DEFAULT_RENDER_LANGUAGE;
   return getInstance().getFixedT(resolved, MAILS_NAMESPACE);
 }

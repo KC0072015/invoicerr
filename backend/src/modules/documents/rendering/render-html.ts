@@ -7,7 +7,12 @@ import type { DocumentTotals } from '../totals/compute-totals';
 import type { CompanyLawLine } from '../company-law/company-law';
 import { fontFaceCssFor, fontStackFor } from './branding/font-catalog';
 import { templateStyleBlock } from './branding/templates';
-import { lineColumnHeader, pdfChromeStrings, PdfChromeStrings } from './language/pdf-chrome-strings';
+import {
+  lineColumnHeader,
+  pdfChromeStrings,
+  PdfChromeStrings,
+  translatePdfLabel,
+} from './language/pdf-chrome-strings';
 import { DEFAULT_RENDER_LANGUAGE, RenderLanguage } from './language/supported-languages';
 
 /** The EXACT pre-branding values (chantier B, 2026-09-15) — what every render used unconditionally
@@ -403,7 +408,14 @@ function renderPartyIdentifiers(
   if (!identifiers?.length) return '';
   const lines = identifiers
     .map((identifier) => {
-      const label = identifier.label ?? strings.identifierLabels[identifier.scheme] ?? identifier.scheme;
+      const translation = strings.identifierLabelOverrides?.[identifier.scheme];
+      const label = translatePdfLabel(
+        identifier.label ??
+          translation?.[0] ??
+          strings.identifierLabels[identifier.scheme] ??
+          identifier.scheme,
+        translation,
+      );
       const value =
         identifier.value === null
           ? `<span class="identifier-missing">${escapeHtml(strings.identifierMissing)}</span>`
@@ -615,10 +627,8 @@ export interface RenderDocumentHtmlInput {
    * Absent defaults to `DEFAULT_RENDER_LANGUAGE` ('en') rather than being required: every pre-existing
    * caller of this function (dozens of specs, plus any third-party code built against this signature
    * before this feature existed) keeps producing byte-for-byte the same English chrome it always did,
-   * without having to learn about a language it never asked for. This does NOT extend to
-   * `descriptor.label`/`field.label`/`option.label` — those stay exactly what the descriptor wrote,
-   * whatever language that is (see `descriptors/types.ts`'s own comment on `label`: "plain data, not
-   * an i18n key").
+   * without having to learn about a language it never asked for. Localized label overrides only
+   * apply when the descriptor or identifier still carries its built-in label.
    */
   language?: RenderLanguage;
   /**
@@ -660,6 +670,10 @@ export interface RenderDocumentHtmlInput {
 export function renderDocumentHtml(input: RenderDocumentHtmlInput): string {
   const { descriptor, instance, company, referenceLabels } = input;
   const strings = pdfChromeStrings(input.language ?? DEFAULT_RENDER_LANGUAGE);
+  const documentLabels = strings.documentLabels?.[descriptor.id];
+  const title = translatePdfLabel(descriptor.label, documentLabels?.title);
+  const fieldLabel = (field: DocumentFieldDescriptor) =>
+    translatePdfLabel(field.label, documentLabels?.fields?.[field.key]);
 
   const createdDate = new Date(instance.createdAt).toISOString().split('T')[0];
 
@@ -680,16 +694,15 @@ export function renderDocumentHtml(input: RenderDocumentHtmlInput): string {
   // block's own splice point in the header markup below.
   const logoBlockHtml = logoDataUri ? `<img src="${escapeHtml(logoDataUri)}" alt="" class="logo">` : '';
   const recipient = input.recipient;
-  const recipientLabel = recipient
-    ? (descriptor.fields.find((field) => field.key === recipient.fieldKey)?.label ?? '')
-    : '';
+  const recipientField = recipient && descriptor.fields.find((field) => field.key === recipient.fieldKey);
+  const recipientLabel = recipientField ? fieldLabel(recipientField) : '';
 
   let html = `
 <!DOCTYPE html>
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>${escapeHtml(descriptor.label)}</title>
+  <title>${escapeHtml(title)}</title>
   <style>
     * {
       margin: 0;
@@ -1022,7 +1035,7 @@ export function renderDocumentHtml(input: RenderDocumentHtmlInput): string {
     <div class="header">
       <div class="header-brand">${logoBlockHtml}</div>
       <div class="document-heading">
-        <div class="document-title">${escapeHtml(descriptor.label)}</div>
+        <div class="document-title">${escapeHtml(title)}</div>
         ${
           descriptor.numbering
             ? `<div class="document-number">${escapeHtml(
@@ -1134,7 +1147,7 @@ ${renderTotalsRows(input.totals, strings)}${input.vatNationalCurrency ? renderVa
         : renderFieldValue(field, value, referenceLabels, instance.data, strings, tail);
     const renderRow = (tail?: string) => `
     <div class="field-row">
-      <div class="field-label">${escapeHtml(field.label)}</div>
+      <div class="field-label">${escapeHtml(fieldLabel(field))}</div>
       <div class="field-value">${renderValue(tail)}</div>
     </div>
 `;
@@ -1145,7 +1158,7 @@ ${renderTotalsRows(input.totals, strings)}${input.vatNationalCurrency ? renderVa
     } else if (COMPACT_FIELD_KINDS.has(field.kind)) {
       compactItems.push(`
       <div class="meta-item">
-        <div class="field-label">${escapeHtml(field.label)}</div>
+        <div class="field-label">${escapeHtml(fieldLabel(field))}</div>
         <div class="field-value">${renderValue()}</div>
       </div>`);
     } else if (field.kind === 'longText') {

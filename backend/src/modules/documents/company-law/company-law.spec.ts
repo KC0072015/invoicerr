@@ -33,6 +33,7 @@ function section(overrides: Partial<CountryCompanyLawFile> = {}): CountryCompany
           pl: '{legalForm}, kapitał {shareCapital}',
           de: '{legalForm}, Kapital {shareCapital}',
           pt: '{legalForm}, capital {shareCapital}',
+          'zh-Hant': '{legalForm}，股本：{shareCapital}',
         },
         provenance: { kind: 'legal', sourceText: 'Some act, art. 1: "..."', sourceCheckedAt: '2026-10-25' },
       },

@@ -27,6 +27,9 @@ describe('pdfChromeStrings', () => {
     expect(pdfChromeStrings('de').vatOn('20', '100.00 EUR')).toBe('USt. 20% auf 100.00 EUR');
     expect(pdfChromeStrings('pl').vatOn('20', '100.00 EUR')).toBe('VAT 20% od 100.00 EUR');
     expect(pdfChromeStrings('pt').vatOn('20', '100.00 EUR')).toBe('IVA 20% sobre 100.00 EUR');
+    expect(pdfChromeStrings('zh-Hant').vatOn('20', '100.00 EUR')).toBe(
+      '未課稅金額 100.00 EUR 的增值稅（20%）',
+    );
   });
 
   it('every supported language has its own non-English Yes/No pair (except the two that legitimately overlap)', () => {
@@ -37,5 +40,7 @@ describe('pdfChromeStrings', () => {
     expect(pdfChromeStrings('de').no).toBe('Nein');
     expect(pdfChromeStrings('pt').yes).toBe('Sim');
     expect(pdfChromeStrings('pt').no).toBe('Não');
+    expect(pdfChromeStrings('zh-Hant').yes).toBe('是');
+    expect(pdfChromeStrings('zh-Hant').no).toBe('否');
   });
 });

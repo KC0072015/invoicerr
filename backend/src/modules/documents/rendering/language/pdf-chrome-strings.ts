@@ -7,13 +7,8 @@ import { RenderLanguage } from './supported-languages';
 
 /**
  * The render layer's OWN chrome vocabulary — the handful of words `rendering/render-html.ts` prints
- * around the document's DATA (a status line, the totals section, a boolean's Yes/No, …), as opposed to
- * `DocumentTypeDescriptor.label`/`field.label`/`option.label`, which stay untranslated by design (see
- * `descriptors/types.ts`'s own comment: "plain data, not an i18n key — a plugin can name its type in
- * any language"). Translating THOSE would mean inventing a translation catalog for content a
- * third-party plugin author could write in any language to begin with, which is a different, larger
- * problem than this feature solves; this dictionary only ever covers strings this render layer itself
- * authored, in `render-html.ts` and nowhere else.
+ * around the document's data, plus opt-in translations for built-in titles, fields, and identifiers.
+ * Those overrides match the original label so a custom label keeps its wording.
  *
  * This is a THIRD place, distinct from both:
  *  - the per-locale `translation.json` files under `frontend/src/locales` (`t()`), which only ever
@@ -24,7 +19,7 @@ import { RenderLanguage } from './supported-languages';
  *    that resolves a mention).
  *
  * `Record<RenderLanguage, PdfChromeStrings>`, not `Partial`: the compiler requires every field for
- * every one of the six supported languages, so there is no "supported language, missing chrome string"
+ * every supported language, so there is no "supported language, missing chrome string"
  * state — the missing-translation POLICY below only ever applies to content this dictionary does not
  * cover (an unsupported language entirely, handled by `resolveRecipientLanguage` before this module is
  * ever consulted; or a document type's own email defaults, see `email-defaults.ts`).
@@ -103,12 +98,31 @@ export interface PdfChromeStrings {
   exchangeRate(rate: string, date: string): string;
   /** Label of a party identifier whose own country's catalog does not name it. */
   identifierLabels: Readonly<Record<string, string>>;
+  identifierLabelOverrides?: PdfLabelTranslations;
+  documentLabels?: Readonly<
+    Partial<
+      Record<
+        string,
+        {
+          title: PdfLabelTranslation;
+          fields: PdfLabelTranslations;
+        }
+      >
+    >
+  >;
   /** Printed in place of a value the seller's country requires on this invoice. */
   identifierMissing: string;
   /** Column headers of the standard document line (`descriptors/document-lines.ts`), by subfield key.
    *  Read through `lineColumnHeader` below, never directly: only a column still carrying that file's
    *  own English label is translated (#797). */
   lineColumnLabels: Readonly<Record<LineColumnKey, string>>;
+}
+
+type PdfLabelTranslation = readonly [original: string, translated: string];
+type PdfLabelTranslations = Readonly<Partial<Record<string, PdfLabelTranslation>>>;
+
+export function translatePdfLabel(label: string, translation?: PdfLabelTranslation): string {
+  return translation?.[0] === label ? translation[1] : label;
 }
 
 /** Subfield keys of the standard document line whose header this render layer translates. */
@@ -418,6 +432,83 @@ const PT: PdfChromeStrings = {
   },
 };
 
+const ZHT_INVOICE_AND_QUOTE_FIELDS: PdfLabelTranslations = {
+  client: ['Client', '客戶'],
+  issueDate: ['Date', '日期'],
+  currency: ['Currency', '幣別'],
+  lines: ['Lines', '明細'],
+};
+
+const ZHT: PdfChromeStrings = {
+  status: '狀態',
+  date: '日期',
+  totals: '金額摘要',
+  net: '未課稅金額',
+  vatOn: (ratePercent, base) => `未課稅金額 ${base} 的增值稅（${ratePercent}%）`,
+  total: '總計',
+  yes: '是',
+  no: '否',
+  suggestedValueLabels: unitLabels([
+    '件',
+    '單位',
+    '小時',
+    '日',
+    '週',
+    '月',
+    '年',
+    '公斤',
+    '克',
+    '公升',
+    '公尺',
+    '公里',
+    '組',
+    '箱',
+  ]),
+  draftNoNumberYet: '草稿（尚未編號）',
+  issuedWithoutNumber: '已開立（無編號）',
+  scanToPaySepa: '掃碼付款（SEPA）',
+  paymentMethodsHeading: '付款方式',
+  customFieldsHeading: '附加欄位',
+  acceptedOptionBadge: '已接受',
+  commonToAllOptionsHeading: '所有方案的共用項目',
+  totalIncludingCommonLines: '總計（含共用項目）',
+  correctsInvoice: (number, date) => `更正於 ${date} 開立的發票 ${number}`,
+  vatInNationalCurrency: (currency) => `增值稅（以 ${currency} 計）`,
+  taxableInNationalCurrency: (currency) => `應稅金額（以 ${currency} 計）`,
+  exchangeRate: (rate, date) => `匯率：${rate}（${date}）`,
+  identifierLabels: { VAT: '增值稅登記號碼', LEGAL_ID: '登記號碼' },
+  identifierLabelOverrides: {
+    BRN: ['Business Registration Number (BRN)', '商業登記號碼（BRN）'],
+  },
+  documentLabels: {
+    invoice: {
+      title: ['Invoice', '發票'],
+      fields: {
+        ...ZHT_INVOICE_AND_QUOTE_FIELDS,
+        origin: ['Origin document', '來源文件'],
+        dueDate: ['Due date', '付款期限'],
+      },
+    },
+    quote: {
+      title: ['Quote', '報價單'],
+      fields: {
+        ...ZHT_INVOICE_AND_QUOTE_FIELDS,
+        dueDate: ['Due date', '有效期限'],
+      },
+    },
+  },
+  identifierMissing: '未填寫',
+  lineColumnLabels: {
+    description: '項目說明',
+    quantity: '數量',
+    unit: '單位',
+    unitPrice: '單價',
+    vatRate: '增值稅率',
+    discountPercent: '折扣 %',
+    date: '工作日期',
+  },
+};
+
 const CHROME_STRINGS: Record<RenderLanguage, PdfChromeStrings> = {
   en: EN,
   fr: FR,
@@ -425,6 +516,7 @@ const CHROME_STRINGS: Record<RenderLanguage, PdfChromeStrings> = {
   pl: PL,
   de: DE,
   pt: PT,
+  'zh-Hant': ZHT,
 };
 
 /** Looks up this render layer's OWN vocabulary for `language`. Every member of

@@ -11,6 +11,10 @@ describe('normalizeSignupLocale', () => {
     expect(normalizeSignupLocale('Pl')).toBe('pl');
   });
 
+  it.each([' zh-hant ', 'zh-HK', 'zh-MO', 'zh-TW'])('stores %s as zh-Hant', (language) => {
+    expect(normalizeSignupLocale(language)).toBe('zh-Hant');
+  });
+
   it('drops an unsupported language to null instead of storing garbage', () => {
     // 'ar' is a real, non-beta UI language on the frontend picker (see `lib/i18n.ts`'s own
     // SUPPORTED_LANGUAGES) but this render layer carries no strings for it — see

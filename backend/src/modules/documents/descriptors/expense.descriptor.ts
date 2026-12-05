@@ -120,6 +120,10 @@ export function buildExpenseDescriptor(): DocumentTypeDescriptor {
         subject: '{typeLabel} {displayNumber}',
         body: 'Segue em anexo {typeLabel} {displayNumber} de {companyName}.',
       },
+      'zh-Hant': {
+        subject: '{typeLabel} {displayNumber}',
+        body: '附件為 {companyName} 的{typeLabel} {displayNumber}。',
+      },
     },
     // See contributions/expense-contributions.ts for the implementation — the SECOND real
     // contribution written for this mechanism, calqued on invoice-contributions.ts. Both locations:

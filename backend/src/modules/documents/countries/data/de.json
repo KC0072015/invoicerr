@@ -1162,7 +1162,8 @@
           "it": "{legalForm}, tribunale del registro: {registerCourt}, {identifier:LEGAL_ID}",
           "pl": "{legalForm}, sąd rejestrowy: {registerCourt}, {identifier:LEGAL_ID}",
           "de": "{legalForm}, Registergericht: {registerCourt}, {identifier:LEGAL_ID}",
-          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}"
+          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}",
+          "zh-Hant": "{legalForm}，登記法院：{registerCourt}，{identifier:LEGAL_ID}"
         },
         "provenance": {
           "kind": "legal",
@@ -1182,7 +1183,8 @@
           "it": "Amministratori: {managingDirectors}",
           "pl": "Członkowie zarządu: {managingDirectors}",
           "de": "Geschäftsführer: {managingDirectors}",
-          "pt": "Gerentes: {managingDirectors}"
+          "pt": "Gerentes: {managingDirectors}",
+          "zh-Hant": "董事總經理：{managingDirectors}"
         },
         "provenance": {
           "kind": "legal",
@@ -1202,7 +1204,8 @@
           "it": "Presidente del consiglio di sorveglianza: {supervisoryBoardChair}",
           "pl": "Przewodniczący rady nadzorczej: {supervisoryBoardChair}",
           "de": "Vorsitzender des Aufsichtsrats: {supervisoryBoardChair}",
-          "pt": "Presidente do conselho fiscal: {supervisoryBoardChair}"
+          "pt": "Presidente do conselho fiscal: {supervisoryBoardChair}",
+          "zh-Hant": "監事會主席：{supervisoryBoardChair}"
         },
         "provenance": {
           "kind": "legal",
@@ -1222,7 +1225,8 @@
           "it": "{legalForm}, tribunale del registro: {registerCourt}, {identifier:LEGAL_ID}",
           "pl": "{legalForm}, sąd rejestrowy: {registerCourt}, {identifier:LEGAL_ID}",
           "de": "{legalForm}, Registergericht: {registerCourt}, {identifier:LEGAL_ID}",
-          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}"
+          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}",
+          "zh-Hant": "{legalForm}，登記法院：{registerCourt}，{identifier:LEGAL_ID}"
         },
         "provenance": {
           "kind": "legal",
@@ -1242,7 +1246,8 @@
           "it": "Consiglio di gestione: {boardMembers}",
           "pl": "Zarząd: {boardMembers}",
           "de": "Vorstand: {boardMembers}",
-          "pt": "Conselho de administração executivo: {boardMembers}"
+          "pt": "Conselho de administração executivo: {boardMembers}",
+          "zh-Hant": "管理委員會成員：{boardMembers}"
         },
         "provenance": {
           "kind": "legal",
@@ -1262,7 +1267,8 @@
           "it": "Presidente del consiglio di sorveglianza: {supervisoryBoardChair}",
           "pl": "Przewodniczący rady nadzorczej: {supervisoryBoardChair}",
           "de": "Vorsitzender des Aufsichtsrats: {supervisoryBoardChair}",
-          "pt": "Presidente do conselho fiscal: {supervisoryBoardChair}"
+          "pt": "Presidente do conselho fiscal: {supervisoryBoardChair}",
+          "zh-Hant": "監事會主席：{supervisoryBoardChair}"
         },
         "provenance": {
           "kind": "legal",
@@ -1282,7 +1288,8 @@
           "it": "{legalForm}, tribunale del registro: {registerCourt}, {identifier:LEGAL_ID}",
           "pl": "{legalForm}, sąd rejestrowy: {registerCourt}, {identifier:LEGAL_ID}",
           "de": "{legalForm}, Registergericht: {registerCourt}, {identifier:LEGAL_ID}",
-          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}"
+          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}",
+          "zh-Hant": "{legalForm}，登記法院：{registerCourt}，{identifier:LEGAL_ID}"
         },
         "provenance": {
           "kind": "legal",
@@ -1302,7 +1309,8 @@
           "it": "{legalForm}, tribunale del registro: {registerCourt}, {identifier:LEGAL_ID}",
           "pl": "{legalForm}, sąd rejestrowy: {registerCourt}, {identifier:LEGAL_ID}",
           "de": "{legalForm}, Registergericht: {registerCourt}, {identifier:LEGAL_ID}",
-          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}"
+          "pt": "{legalForm}, tribunal de registo: {registerCourt}, {identifier:LEGAL_ID}",
+          "zh-Hant": "{legalForm}，登記法院：{registerCourt}，{identifier:LEGAL_ID}"
         },
         "provenance": {
           "kind": "legal",

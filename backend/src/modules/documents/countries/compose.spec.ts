@@ -94,6 +94,7 @@ describe('countries/compose: section coverage per country (pinned on purpose, se
         'cashRecording',
         'companyProfile',
       ],
+      HK: ['policy', 'identifiers', 'taxSystem'],
       IT: [
         'policy',
         'identifiers',
@@ -152,8 +153,8 @@ describe('countries/compose: section coverage per country (pinned on purpose, se
     });
   });
 
-  it('every one of the six shipped countries has at least a policy section (the minimum to be "supported" at all)', () => {
-    for (const code of ['DE', 'DZ', 'FR', 'IT', 'PL', 'PT']) {
+  it('every shipped country has at least a policy section (the minimum to be "supported" at all)', () => {
+    for (const code of ['DE', 'DZ', 'FR', 'HK', 'IT', 'PL', 'PT']) {
       expect(composedFor(code).policy).toBeDefined();
     }
   });

@@ -1559,7 +1559,8 @@
           "it": "Registro delle imprese di {registerOffice} n. {registerNumber}",
           "pl": "Rejestr przedsiębiorstw {registerOffice}, nr {registerNumber}",
           "de": "Unternehmensregister {registerOffice}, Nr. {registerNumber}",
-          "pt": "Registo das empresas de {registerOffice}, n.º {registerNumber}"
+          "pt": "Registo das empresas de {registerOffice}, n.º {registerNumber}",
+          "zh-Hant": "{registerOffice} 公司登記冊，登記編號：{registerNumber}"
         },
         "provenance": {
           "kind": "legal",
@@ -1579,7 +1580,8 @@
           "it": "Capitale sociale versato {shareCapital}",
           "pl": "Kapitał zakładowy wpłacony {shareCapital}",
           "de": "Eingezahltes Kapital {shareCapital}",
-          "pt": "Capital social realizado {shareCapital}"
+          "pt": "Capital social realizado {shareCapital}",
+          "zh-Hant": "實繳股本：{shareCapital}"
         },
         "provenance": {
           "kind": "legal",
@@ -1599,7 +1601,8 @@
           "it": "Società con unico socio",
           "pl": "Spółka jednoosobowa",
           "de": "Gesellschaft mit einem einzigen Gesellschafter",
-          "pt": "Sociedade com sócio único"
+          "pt": "Sociedade com sócio único",
+          "zh-Hant": "一人公司"
         },
         "provenance": {
           "kind": "legal",

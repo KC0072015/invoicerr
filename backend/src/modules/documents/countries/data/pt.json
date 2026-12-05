@@ -1224,7 +1224,8 @@
           "it": "{legalForm}, iscritta presso la {registryOffice} con numero di iscrizione e di identificazione di persona giuridica {identifier:LEGAL_ID}",
           "pl": "{legalForm}, wpisana w {registryOffice} pod numerem rejestrowym i identyfikacyjnym osoby prawnej {identifier:LEGAL_ID}",
           "de": "{legalForm}, eingetragen bei der {registryOffice} unter der Register- und Identifikationsnummer {identifier:LEGAL_ID}",
-          "pt": "{legalForm}, matriculada na {registryOffice} sob o número de matrícula e de identificação de pessoa coletiva {identifier:LEGAL_ID}"
+          "pt": "{legalForm}, matriculada na {registryOffice} sob o número de matrícula e de identificação de pessoa coletiva {identifier:LEGAL_ID}",
+          "zh-Hant": "{legalForm}，在 {registryOffice} 登記，登記及法人編號：{identifier:LEGAL_ID}"
         },
         "provenance": {
           "kind": "legal",
@@ -1244,7 +1245,8 @@
           "it": "Capitale sociale {shareCapital}",
           "pl": "Kapitał zakładowy {shareCapital}",
           "de": "Kapital {shareCapital}",
-          "pt": "Capital social {shareCapital}"
+          "pt": "Capital social {shareCapital}",
+          "zh-Hant": "股本：{shareCapital}"
         },
         "provenance": {
           "kind": "legal",
@@ -1264,7 +1266,8 @@
           "it": "Capitale versato {paidUpCapital}",
           "pl": "Kapitał wpłacony {paidUpCapital}",
           "de": "Eingezahltes Kapital {paidUpCapital}",
-          "pt": "Capital realizado {paidUpCapital}"
+          "pt": "Capital realizado {paidUpCapital}",
+          "zh-Hant": "實繳資本：{paidUpCapital}"
         },
         "provenance": {
           "kind": "legal",

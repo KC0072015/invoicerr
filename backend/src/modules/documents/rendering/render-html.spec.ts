@@ -1,6 +1,8 @@
 import { renderDocumentHtml } from './render-html';
 import { DocumentTypeDescriptor } from '../descriptors/types';
 import { documentLineFields } from '../descriptors/document-lines';
+import { buildInvoiceDescriptor } from '../descriptors/invoice.descriptor';
+import { buildQuoteDescriptor } from '../descriptors/quote.descriptor';
 
 describe('renderDocumentHtml', () => {
   const baseCompany = {
@@ -17,6 +19,65 @@ describe('renderDocumentHtml', () => {
     data: {},
     createdAt: new Date('2026-08-30'),
   };
+
+  describe('Traditional Chinese built-in labels', () => {
+    const company = {
+      ...baseCompany,
+      identifiers: [{ scheme: 'BRN', label: 'Business Registration Number (BRN)', value: '12345678' }],
+    };
+    const documentData = {
+      issueDate: '2026-08-30',
+      dueDate: '2026-09-30',
+      currency: 'HKD',
+      lines: [],
+    };
+
+    it.each([
+      { descriptor: buildInvoiceDescriptor(), title: '發票', dueDateLabel: '付款期限' },
+      { descriptor: buildQuoteDescriptor(), title: '報價單', dueDateLabel: '有效期限' },
+    ])('localizes the $descriptor.id title, fields, and BRN', ({ descriptor, title, dueDateLabel }) => {
+      const input = {
+        descriptor,
+        instance: { ...baseInstance, data: { ...documentData, origin: { entity: 'quote', id: 'quote-1' } } },
+        company,
+        recipient: { fieldKey: 'client', name: 'Example Client' },
+        referenceLabels: { origin: 'QUOTE-001' },
+      };
+      const localized = renderDocumentHtml({ ...input, language: 'zh-Hant' });
+      expect(localized).toContain(`<title>${title}</title>`);
+      expect(localized).toContain(`class="document-title">${title}</div>`);
+      for (const label of ['客戶', '日期', dueDateLabel, '幣別', '明細']) {
+        expect(localized).toContain(`class="field-label">${label}</div>`);
+      }
+      expect(localized).toContain('商業登記號碼（BRN）:</strong> 12345678');
+      if (descriptor.id === 'invoice') expect(localized).toContain('class="field-label">來源文件</div>');
+
+      const english = renderDocumentHtml({ ...input, language: 'en' });
+      expect(english).toContain(`<title>${descriptor.label}</title>`);
+      expect(english).toContain('class="field-label">Client</div>');
+      expect(english).toContain('Business Registration Number (BRN):</strong> 12345678');
+    });
+
+    it('preserves custom labels for the same document, field, and identifier keys', () => {
+      const invoice = buildInvoiceDescriptor();
+      const html = renderDocumentHtml({
+        descriptor: {
+          ...invoice,
+          label: 'Custom invoice',
+          fields: invoice.fields.map((field) =>
+            field.key === 'currency' ? { ...field, label: 'Custom currency' } : field,
+          ),
+        },
+        instance: { ...baseInstance, data: documentData },
+        company: { ...company, identifiers: [{ ...company.identifiers[0], label: 'Custom registration' }] },
+        referenceLabels: {},
+        language: 'zh-Hant',
+      });
+      expect(html).toContain('<title>Custom invoice</title>');
+      expect(html).toContain('class="field-label">Custom currency</div>');
+      expect(html).toContain('Custom registration:</strong> 12345678');
+    });
+  });
 
   describe('core field kinds', () => {
     it('renders text fields', () => {

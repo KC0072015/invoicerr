@@ -866,7 +866,8 @@
           "it": "Forma giuridica: {legalForm}, attività: {activity}",
           "pl": "Forma prawna: {legalForm}, działalność: {activity}",
           "de": "Rechtsform: {legalForm}, Tätigkeit: {activity}",
-          "pt": "Forma jurídica: {legalForm}, atividade: {activity}"
+          "pt": "Forma jurídica: {legalForm}, atividade: {activity}",
+          "zh-Hant": "法律形式：{legalForm}，營業項目：{activity}"
         },
         "provenance": {
           "kind": "legal",
@@ -886,7 +887,8 @@
           "it": "Capitale sociale: {shareCapital}",
           "pl": "Kapitał zakładowy: {shareCapital}",
           "de": "Kapital: {shareCapital}",
-          "pt": "Capital social: {shareCapital}"
+          "pt": "Capital social: {shareCapital}",
+          "zh-Hant": "股本：{shareCapital}"
         },
         "provenance": {
           "kind": "legal",
@@ -906,7 +908,8 @@
           "it": "Capitale sociale: {shareCapital}",
           "pl": "Kapitał zakładowy: {shareCapital}",
           "de": "Kapital: {shareCapital}",
-          "pt": "Capital social: {shareCapital}"
+          "pt": "Capital social: {shareCapital}",
+          "zh-Hant": "股本：{shareCapital}"
         },
         "provenance": {
           "kind": "legal",

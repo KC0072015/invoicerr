@@ -1,10 +1,5 @@
 import { resolveDefaultLocale } from './default-locale';
-import { DEFAULT_RENDER_LANGUAGE, isSupportedRenderLanguage, RenderLanguage } from './supported-languages';
-
-function normalize(value: string | null | undefined): string | undefined {
-  const trimmed = value?.trim().toLowerCase();
-  return trimmed ? trimmed : undefined;
-}
+import { DEFAULT_RENDER_LANGUAGE, normalizeRenderLanguage, RenderLanguage } from './supported-languages';
 
 /**
  * Per-recipient document language ("langue du document par destinataire") — the ONE place the recipient's
@@ -48,18 +43,16 @@ function normalize(value: string | null | undefined): string | undefined {
  *     feature and was already English, so a deployment that never sets `DEFAULT_LOCALE` either renders
  *     a byte-for-byte identical all-default document to what it always did.
  *
- * Case-insensitive and whitespace-tolerant on the way in (`normalize`), but the return value is always
- * one of the six canonical lowercase codes `pdf-chrome-strings.ts`/`email-defaults.ts` index by.
+ * Accepts case and whitespace variations and returns the canonical catalog key.
  */
 export function resolveRecipientLanguage(
   clientLanguage: string | null | undefined,
   companyLanguage: string | null | undefined,
 ): RenderLanguage {
-  const client = normalize(clientLanguage);
-  if (isSupportedRenderLanguage(client)) return client;
-
-  const company = normalize(companyLanguage);
-  if (isSupportedRenderLanguage(company)) return company;
-
-  return resolveDefaultLocale() ?? DEFAULT_RENDER_LANGUAGE;
+  return (
+    normalizeRenderLanguage(clientLanguage) ??
+    normalizeRenderLanguage(companyLanguage) ??
+    resolveDefaultLocale() ??
+    DEFAULT_RENDER_LANGUAGE
+  );
 }

@@ -38,6 +38,7 @@ const EXPECTED_DATE_LOCALE: Record<string, string> = {
   ru: "ru",
   sv: "sv",
   uk: "uk",
+  "zh-Hant": "zh-TW",
 }
 
 describe("languageToLocale", () => {
@@ -47,7 +48,7 @@ describe("languageToLocale", () => {
 
   it("gives every supported language a date-fns locale of that language", () => {
     for (const { code } of SUPPORTED_LANGUAGES) {
-      expect(languageToLocale(code).code.split("-")[0]).toBe(code)
+      expect(languageToLocale(code).code.split("-")[0]).toBe(code.split("-")[0])
     }
   })
 
@@ -125,6 +126,20 @@ describe("detected browser language", () => {
     expect(i18n.language).toBe("en-GB")
     expect(i18n.resolvedLanguage).toBe("en")
     expect(languageToLocale(i18n.language).code).toBe("en-GB")
+  })
+
+  it.each(["zh-Hant", "zh-HK", "zh-MO", "zh-TW"])("loads Traditional Chinese for %s", async (locale) => {
+    await changeLanguageTo(detect([locale]))
+
+    expect(i18n.resolvedLanguage).toBe("zh-Hant")
+    expect(i18n.t("component.document-language-select.automatic")).toBe("自動")
+    expect(i18n.t("component.document-language-select.languages.zh-Hant")).toBe("繁體中文")
+  })
+
+  it("keeps the next supported locale when the detected Chinese locale uses Simplified Chinese", async () => {
+    await changeLanguageTo(detect(["zh-Hans", "fr-FR"]))
+
+    expect(i18n.resolvedLanguage).toBe("fr")
   })
 
   // Issue #733: converting each detected code to "en" let English win before the next language.

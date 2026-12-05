@@ -223,7 +223,8 @@
     "currency": "GYD"
   },
   "HK": {
-    "currency": "HKD"
+    "currency": "HKD",
+    "documentLanguage": "zh-Hant"
   },
   "HN": {
     "currency": "HNL"
@@ -369,7 +370,8 @@
     "currency": "MNT"
   },
   "MO": {
-    "currency": "MOP"
+    "currency": "MOP",
+    "documentLanguage": "zh-Hant"
   },
   "MR": {
     "currency": "MRU"
@@ -562,7 +564,8 @@
     "currency": "AUD"
   },
   "TW": {
-    "currency": "TWD"
+    "currency": "TWD",
+    "documentLanguage": "zh-Hant"
   },
   "TZ": {
     "currency": "TZS"

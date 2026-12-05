@@ -33,6 +33,7 @@ import {
   ru,
   sv,
   uk,
+  zhTW,
 } from "date-fns/locale"
 
 import LanguageDetector from "i18next-browser-languagedetector"
@@ -82,13 +83,17 @@ export const SUPPORTED_LANGUAGES: SupportedLanguage[] = [
   { code: "de", label: "Deutsch", beta: true },
   { code: "es", label: "Español", beta: true },
   { code: "nl", label: "Nederlands", beta: true },
+  { code: "zh-Hant", label: "繁體中文", beta: true },
 ]
 
 export const LANGUAGE_STORAGE_KEY = "i18nextLng"
 
-/** Base codes this app actually renders. A detected tag whose base is not in here is dropped, not
- *  rewritten to `en` — see `normalizeDetectedLanguage`. */
+/** Catalog codes this app exposes. */
 const SUPPORTED_LANGUAGE_CODES = new Set(SUPPORTED_LANGUAGES.map((language) => language.code))
+
+for (const code of Object.keys(resources)) {
+  if (!SUPPORTED_LANGUAGE_CODES.has(code)) delete resources[code]
+}
 
 /** Whether `code` is one of the UI languages the picker offers (exact code, no base-tag fallback). */
 export function isSupportedLanguage(code: string | null | undefined): boolean {
@@ -119,12 +124,6 @@ const RTL_LOCALES = ["ar", "he", "fa", "ur"]
 // only exists under `vite`/`start:test`, which is what both local dev and the e2e stack run.
 // Content is the SAME in-memory English resource bundle already loaded above, not a second file on
 // disk, so it can never drift from the real `en` catalog.
-//
-// No hyphen in the code on purpose: `load: "languageOnly"` below makes i18next split on "-"/"_" and
-// resolve against the part BEFORE it, the same normalization a real "ar-SA" gets reduced to "ar" -
-// "rtl-test" was silently reduced to "rtl", which is not itself a key of `resources`/`supportedLngs`,
-// and every lookup fell back to "en" (caught live: `document.documentElement.dir` stayed "ltr" after
-// switching to it). A single token has nothing to split.
 const DEV_RTL_TEST_LOCALE: string | null = import.meta.env.DEV ? "rtltest" : null
 
 if (DEV_RTL_TEST_LOCALE !== null) {
@@ -173,6 +172,7 @@ function normalizeDetectedLanguage(lang: string): string {
   const normalized = normalizeLanguageTag(lang)
   if (!normalized) return ""
   const base = normalized.split("-")[0].toLowerCase()
+  if (base === "zh") return new Intl.Locale(normalized).maximize().script === "Hant" ? "zh-Hant" : ""
   return SUPPORTED_LANGUAGE_CODES.has(base) ? normalized : ""
 }
 
@@ -201,14 +201,12 @@ i18n
   .init({
     resources,
     fallbackLng: "en",
-    supportedLngs: DEV_RTL_TEST_LOCALE
-      ? [...SUPPORTED_LANGUAGES.map((l) => l.code), DEV_RTL_TEST_LOCALE]
-      : SUPPORTED_LANGUAGES.map((l) => l.code),
-    nonExplicitSupportedLngs: true,
+    // The detector filters unsupported languages. Keep regional tags for dates and
+    // allow script-specific catalogs such as zh-Hant in the lookup chain.
+    load: "all",
     interpolation: {
       escapeValue: false,
     },
-    load: "languageOnly",
   })
 
 // `index.html` ships a static `lang="en" dir="ltr"` (there is no server render to fill it in), and
@@ -270,6 +268,7 @@ const DATE_FNS_LOCALES = new Map<string, Locale>([
   ["ru", ru],
   ["sv", sv],
   ["uk", uk],
+  ["zh-Hant", zhTW],
 ])
 
 export function languageToLocale(lang: string): Locale {

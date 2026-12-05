@@ -54,5 +54,12 @@ export function standardDocumentEmailTranslations(): Partial<Record<RenderLangua
         'Segue em anexo {typeLabel} {displayNumber} de {companyName}, no valor total de {totalGross}.\n\n' +
         'Com os melhores cumprimentos,\n{companyName}',
     },
+    'zh-Hant': {
+      subject: '{companyName} 的{typeLabel} {displayNumber}',
+      body:
+        '{recipientName}，你好：\n\n' +
+        '附件為 {companyName} 的{typeLabel} {displayNumber}，總額為 {totalGross}。\n\n' +
+        '敬祝安好\n{companyName}',
+    },
   };
 }

@@ -1,6 +1,6 @@
 import {
   RenderLanguage,
-  isSupportedRenderLanguage,
+  normalizeRenderLanguage,
 } from '@/modules/documents/rendering/language/supported-languages';
 
 /**
@@ -19,7 +19,5 @@ import {
  * caller bug, not a best-effort guess.
  */
 export function normalizeSignupLocale(rawLocale: unknown): RenderLanguage | null {
-  if (typeof rawLocale !== 'string') return null;
-  const normalized = rawLocale.trim().toLowerCase();
-  return isSupportedRenderLanguage(normalized) ? normalized : null;
+  return normalizeRenderLanguage(rawLocale) ?? null;
 }

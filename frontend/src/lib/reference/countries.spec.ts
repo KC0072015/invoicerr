@@ -34,6 +34,9 @@ describe("documentLanguageForCountry", () => {
     ["BR", "pt"],
     ["US", "en"],
     ["LU", "fr"],
+    ["HK", "zh-Hant"],
+    ["MO", "zh-Hant"],
+    ["TW", "zh-Hant"],
   ])("suggests a language for %s", (countryCode, language) => {
     expect(documentLanguageForCountry(countryCode)).toBe(language)
   })
@@ -62,6 +65,9 @@ describe("documentLanguageForCountry", () => {
 
 describe("currencyForCountry", () => {
   it.each([
+    ["HK", "HKD"],
+    ["MO", "MOP"],
+    ["TW", "TWD"],
     ["DE", "EUR"],
     ["PL", "PLN"],
     ["GB", "GBP"],
@@ -81,12 +87,13 @@ describe("currencyForCountry", () => {
     expect(unknown).toEqual([])
   })
 
-  it("agrees with the domestic currency of every backend country file", () => {
+  it("agrees with the domestic currency when a backend country file declares one", () => {
     const files = backendCountryFiles()
     expect(files.length).toBeGreaterThan(0)
     const disagreements = files.flatMap((file) => {
       const backend =
         file.policy?.domesticInvoiceCurrency?.currency ?? file.vatCurrency?.rule.nationalCurrency
+      if (!backend) return []
       const frontend = currencyForCountry(file.countryCode)
       return backend === frontend ? [] : [{ countryCode: file.countryCode, backend, frontend }]
     })

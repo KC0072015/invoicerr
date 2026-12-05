@@ -1,0 +1,1667 @@
+{
+  "errorBoundary": {
+    "title": "錯誤",
+    "description": "發生錯誤，請重新加載此網頁。",
+    "reload": "重新加載",
+    "details": "詳細內容..."
+  },
+  "clients": {
+    "search": {
+      "placeholder": "搜尋客戶..."
+    },
+    "actions": {
+      "addNew": "新增客戶"
+    },
+    "import": {
+      "button": "從CSV匯入",
+      "title": "從 CSV 檔案匯入客戶名單",
+      "description": "下載範本並填寫完畢後，請在此上傳。在您確認之前，不會建立任何內容。",
+      "downloadTemplate": "下載範本",
+      "dropHint": "點擊以選擇 CSV 檔案",
+      "confirm": "匯入 {{count}} 位客戶",
+      "confirm_other": "匯入 {{count}} 位客戶",
+      "summary": {
+        "willCreate": "新增{{count}}位客戶",
+        "duplicates": "有{{count}}位客戶的資料重複",
+        "duplicates_other": "有{{count}}位客戶的資料重複",
+        "rejected": "{{count}} 位未能匯入"
+      },
+      "preview": {
+        "row": "列",
+        "name": "姓名",
+        "status": "狀態",
+        "detail": "內容",
+        "duplicateOfFileEmail": "與此檔案第 {{row}} 列重複的電子郵件",
+        "duplicateOfFileNameCountry": "與此檔案第 {{row}} 列的名稱及國家相同",
+        "duplicateOfExistingEmail": "與現有客戶：「{{name}}」的電子郵件相同",
+        "duplicateOfExistingNameCountry": "與現有客戶「{{name}}」的名稱及國家相同"
+      },
+      "status": {
+        "valid": "將會新增",
+        "duplicate": "重複",
+        "rejected": "不受理"
+      },
+      "result": {
+        "created": "已建立",
+        "duplicates": "因重複而略過",
+        "rejected": "不受理"
+      },
+      "errors": {
+        "templateDownload": "無法下載範本",
+        "fileTooLarge": "此檔案已超過單次匯入所能處理的 {{maxKb}} KB 上限。",
+        "tooManyRows": "此檔案包含 {{count}} 列，超過了單次匯入所能處理的 {{max}} 列上限。",
+        "empty": "此檔案沒有可匯入的資料列",
+        "parseFailed": "無法讀取此檔案",
+        "previewFailed": "無法預覽此匯入項目",
+        "confirmFailed": "無法完成匯入工作"
+      }
+    },
+    "stats": {
+      "active": "啟用",
+      "inactive": "停用",
+      "total": "客戶總數",
+      "suppliers": "供應商"
+    },
+    "emptyState": {
+      "noClients": "尚未有客戶",
+      "noResults": "找不到客戶",
+      "startAdding": "建立你的第一位客戶，開始使用。",
+      "tryDifferentSearch": "請調整搜尋字詞。"
+    },
+    "list": {
+      "status": {
+        "active": "啟用",
+        "inactive": "停用"
+      },
+      "role": {
+        "supplier": "供應商"
+      },
+      "kind": {
+        "government": "政府機構"
+      },
+      "tooltips": {
+        "view": "查看客戶資料",
+        "edit": "編輯客戶",
+        "delete": "刪除客戶",
+        "statement": "客戶結單",
+        "portalAccess": "客戶平台存取權",
+        "paymentMethods": "付款方式"
+      },
+      "filters": {
+        "ariaLabel": "篩選客戶",
+        "all": "全部"
+      },
+      "rowMenu": "更多操作",
+      "title": "所有客戶",
+      "description": "在同一處管理及查看所有客戶。"
+    },
+    "statement": {
+      "title": "客戶結單 — {{name}}",
+      "description": "此客戶的所有發票及貸項通知單、結餘，以及逾期未付金額的帳齡分析。",
+      "empty": "此客戶尚未有發票。",
+      "totalOutstanding": "未付總額",
+      "aging": {
+        "current": "未到期",
+        "days0to30": "0 至 30 日",
+        "days31to60": "31 至 60 日",
+        "days60plus": "60 日以上"
+      },
+      "columns": {
+        "type": "類型",
+        "document": "文件",
+        "issueDate": "發出日期",
+        "dueDate": "到期日",
+        "amount": "金額",
+        "paid": "已付",
+        "outstanding": "未付",
+        "status": "狀態"
+      },
+      "type": {
+        "invoice": "發票",
+        "creditNote": "貸項通知單"
+      }
+    },
+    "portalAccess": {
+      "title": "客戶平台存取權",
+      "description": "邀請此客戶使用專屬平台，查看你發送給對方的所有文件及結餘，並回覆報價單，無須每次都另發電郵。",
+      "createButton": "建立新邀請",
+      "createError": "無法建立邀請。",
+      "copy": "複製",
+      "copied": "已複製連結。",
+      "copyFailed": "無法複製連結，請選取上方連結並手動複製。",
+      "emailedYes": "已向客戶發送包含此連結的電郵。",
+      "emailedNo": "此客戶沒有已記錄的電郵地址，請複製連結並自行發送。",
+      "emailedSendFailed": "無法發送邀請電郵，請複製連結並自行發送。",
+      "activeTitle": "有效邀請",
+      "noActive": "尚未有有效邀請。",
+      "createdAt": "建立日期：{{date}}",
+      "expiresAt": "到期日期：{{date}}",
+      "revoke": "撤銷",
+      "revokeAll": "撤銷所有存取權",
+      "revokeError": "無法撤銷邀請。",
+      "close": "關閉"
+    },
+    "paymentMethods": {
+      "title": "付款方式",
+      "description": "限制向此客戶提供的已啟用付款方式。如不設限制，則會提供所有已啟用的付款方式。",
+      "restrictLabel": "限制付款方式",
+      "restrictDescription": "只會向此客戶提供以下已勾選的付款方式。",
+      "noCompanyMethods": "目前尚未啟用任何付款方式。請先前往「付款方式」啟用。",
+      "emptySelectionHint": "請至少選擇一種付款方式，或關閉限制。",
+      "cancel": "取消",
+      "save": "儲存",
+      "messages": {
+        "updateSuccess": "已更新付款方式",
+        "updateError": "無法更新此客戶的付款方式"
+      }
+    },
+    "upsert": {
+      "title": {
+        "create": "新增客戶",
+        "edit": "編輯客戶"
+      },
+      "sections": {
+        "classification": "分類",
+        "identity": "身份資料",
+        "business": "商業資料",
+        "contact": "聯絡資料",
+        "address": "地址"
+      },
+      "fields": {
+        "contactFirstname": {
+          "label": "名字",
+          "placeholder": "輸入名字"
+        },
+        "contactLastname": {
+          "label": "姓氏",
+          "placeholder": "輸入姓氏"
+        },
+        "name": {
+          "label": "公司名稱",
+          "placeholder": "輸入公司名稱"
+        },
+        "description": {
+          "label": "描述",
+          "placeholder": "輸入公司描述"
+        },
+        "currency": {
+          "label": "貨幣"
+        },
+        "foundedAt": {
+          "label": "成立日期",
+          "placeholder": "選擇成立日期",
+          "description": "正式註冊日期，會在查詢公司資料時自動填寫。"
+        },
+        "contactEmail": {
+          "label": "電郵地址",
+          "placeholder": "輸入電郵地址"
+        },
+        "contactPhone": {
+          "label": "電話",
+          "placeholder": "輸入電話號碼"
+        },
+        "address": {
+          "label": "地址",
+          "placeholder": "輸入街道地址"
+        },
+        "addressLine2": {
+          "label": "地址第 2 行（選填）",
+          "placeholder": "單位、套房、大廈、樓層等"
+        },
+        "postalCode": {
+          "label": "郵政編號",
+          "placeholder": "輸入郵政編號"
+        },
+        "city": {
+          "label": "城市",
+          "placeholder": "輸入城市"
+        },
+        "state": {
+          "label": "州／省（選填）",
+          "placeholder": "輸入州或省"
+        },
+        "type": {
+          "label": "客戶類型",
+          "company": "公司",
+          "individual": "個人",
+          "description": "選擇客戶是個人還是公司"
+        },
+        "kind": {
+          "label": "客戶性質",
+          "business": "商業機構",
+          "government": "政府／公共機構"
+        },
+        "isSupplier": {
+          "label": "供應商",
+          "description": "此公司亦會向此客戶採購。收到的發票與此客戶連結時會自動設定，你亦可手動設定。"
+        },
+        "vatRegistered": {
+          "label": "已登記增值稅",
+          "description": "已登記增值稅的商業客戶，會在要求買方提供增值稅編號的發票上列出其編號。若該商業客戶未有登記（例如適用基本免稅制度的微型企業），請取消勾選。"
+        },
+        "b2gHint": {
+          "knownTitle": "此國家／地區的公共部門發票須使用指定渠道／格式",
+          "channel": "渠道：「{{transportId}}」· 格式：「{{formatSyntax}}」",
+          "documentFields": "發票亦須填寫：{{fields}}",
+          "noRule": "此國家／地區尚未設定政府電子發票路由規則；新增規則前，系統會拒絕向此客戶發送發票。"
+        },
+        "country": {
+          "label": "國家／地區",
+          "placeholder": "輸入國家／地區"
+        },
+        "language": {
+          "label": "文件語言",
+          "description": "為此客戶產生 PDF 及電郵時使用的語言。選擇「自動」即可使用公司的預設語言。",
+          "suggested": "根據所選國家／地區建議，你可隨時更改。"
+        },
+        "identifiers": {
+          "label": "國家／地區專用識別碼",
+          "onFile": {
+            "label": "已記錄的其他識別碼",
+            "description": "此客戶先前已儲存這些識別碼，但目前國家／地區或客戶性質並不要求提供。系統會保留而不會自動移除；只有在確定不再需要時才移除。",
+            "remove": "移除",
+            "removeScheme": "移除 {{scheme}}"
+          },
+          "unknownCountry": "目前尚未有此國家／地區的識別碼要求，你可以不填識別碼並儲存客戶資料。"
+        },
+        "peppol": {
+          "label": "Peppol／電子路由（選填）"
+        },
+        "peppolEndpointId": {
+          "helpText": "如客戶未使用 Peppol 網絡，請留空",
+          "label": "Peppol 端點 ID",
+          "placeholder": "例如 7300010000001"
+        },
+        "peppolSchemeId": {
+          "label": "Peppol 識別方案"
+        },
+        "legalId": {
+          "label": "法定識別碼",
+          "placeholder": "輸入法定識別碼"
+        },
+        "vat": {
+          "label": "增值稅編號",
+          "placeholder": "輸入增值稅編號（例如 FR12345678901）"
+        },
+        "portalAccess": {
+          "label": "客戶平台",
+          "description": "邀請此客戶登入，查看自己的發票、報價單及結餘。"
+        },
+        "paymentMethods": {
+          "label": "付款方式",
+          "description": "限制向此客戶提供哪些已啟用的付款方式。"
+        },
+        "contacts": {
+          "label": "聯絡人",
+          "add": "新增聯絡人",
+          "remove": "移除",
+          "role": "職務",
+          "primaryBadge": "主要聯絡人",
+          "setPrimary": "設為主要聯絡人",
+          "primaryFromIdentity": "取自「身份資料」部分",
+          "primaryLockedHint": "個人客戶的主要聯絡人只可為「身份資料」部分所填寫的人士。",
+          "removeLockedTitle": "個人客戶的主要聯絡人即「身份資料」部分所填寫的人士，不能在此移除。"
+        }
+      },
+      "stepped": {
+        "steps": {
+          "identity": "身份資料",
+          "address": "地址",
+          "fiscal": "稅務及識別碼",
+          "contact": "聯絡資料及客戶平台",
+          "recap": "摘要"
+        },
+        "recap": {
+          "typeLabel": "類型",
+          "nameLabel": "名稱"
+        }
+      },
+      "duplicates": {
+        "email": "已有客戶使用此電郵地址：{{name}}。",
+        "nameCountry": "{{country}} 已有同名客戶：{{name}}。",
+        "viewLink": "查看現有客戶"
+      },
+      "validation": {
+        "name": {
+          "required": "必須填寫公司名稱"
+        },
+        "description": {
+          "maxLength": "描述不得多於 500 個字元",
+          "required": "必須填寫描述"
+        },
+        "foundedAt": {
+          "future": "成立日期不可為未來日期"
+        },
+        "contactFirstname": {
+          "required": "必須填寫名字"
+        },
+        "contactLastname": {
+          "required": "必須填寫姓氏"
+        },
+        "contactPhone": {
+          "format": "電話號碼格式無效",
+          "minLength": "電話號碼最少須有 8 個字元"
+        },
+        "contactEmail": {
+          "required": "必須填寫電郵地址",
+          "format": "電郵地址格式無效"
+        },
+        "address": {
+          "required": "必須填寫地址"
+        },
+        "postalCode": {
+          "format": "郵政編號格式無效"
+        },
+        "city": {
+          "required": "必須填寫城市"
+        },
+        "country": {
+          "required": "必須填寫國家／地區"
+        },
+        "identifiers": {
+          "patternMismatch": "{{label}} 格式無效"
+        },
+        "legalId": {
+          "required": "必須填寫法定識別碼",
+          "empty": "法定識別碼不可留空",
+          "maxLength": "法定識別碼不得多於 50 個字元"
+        },
+        "vat": {
+          "required": "必須填寫增值稅編號",
+          "empty": "增值稅編號不可留空",
+          "maxLength": "增值稅編號不得多於 15 個字元",
+          "format": "增值稅編號格式無效（例如 FR12345678901）"
+        }
+      },
+      "actions": {
+        "cancel": "取消",
+        "create": "建立客戶",
+        "save": "儲存變更",
+        "lookupCompany": "查詢"
+      },
+      "messages": {
+        "saveError": "無法儲存客戶資料",
+        "validationError": "請先修正已標示的欄位再儲存",
+        "lookupSuccess": "已成功取得公司資料。",
+        "lookupNotFound": "找不到公司資料，你可以手動輸入。",
+        "lookupError": "無法連接公司資料庫。",
+        "lookupInvalid": "此識別碼似乎不符合該國家／地區的格式。",
+        "lookupUnavailable": "此國家／地區沒有可用的商業登記查詢服務。"
+      },
+      "customFields": {
+        "heading": "自訂欄位"
+      },
+      "quick": {
+        "title": "新客戶",
+        "description": "目前只需填寫名稱及國家／地區，其餘資料可稍後補上，但必須在發票核准前填妥。",
+        "openFull": "填寫所有資料"
+      }
+    },
+    "view": {
+      "title": "客戶資料",
+      "description": "查看此客戶的所有相關資料。",
+      "actions": {
+        "close": "關閉",
+        "edit": "編輯",
+        "statement": "查看結單",
+        "paymentMethods": "管理"
+      },
+      "sections": {
+        "contact": "聯絡資料",
+        "address": "地址",
+        "documents": "文件",
+        "contacts": "聯絡人",
+        "paymentMethods": "付款方式"
+      },
+      "documents": {
+        "empty": "此客戶尚未有文件"
+      },
+      "fields": {
+        "companyName": "公司名稱",
+        "contactPerson": "聯絡人",
+        "email": "電郵地址",
+        "phone": "電話",
+        "address": "地址",
+        "addressLine2": "地址第 2 行",
+        "postalCode": "郵政編號",
+        "city": "城市",
+        "state": "州／省",
+        "country": "國家／地區",
+        "primary": "主要聯絡人",
+        "noContacts": "沒有聯絡人",
+        "paymentMethodsNone": "沒有啟用任何項目",
+        "paymentMethodsRestricted": "已受限制"
+      }
+    },
+    "delete": {
+      "title": "刪除客戶",
+      "description": "確定要刪除此客戶嗎？此操作無法復原。",
+      "actions": {
+        "cancel": "取消",
+        "delete": "刪除客戶"
+      },
+      "messages": {
+        "error": "無法刪除客戶"
+      }
+    },
+    "header": {
+      "subtitle": "管理客戶",
+      "count": "{{count}} 位客戶{{found}}",
+      "found": "個搜尋結果"
+    }
+  },
+  "quotes": {
+    "search": {
+      "placeholder": "搜尋報價單..."
+    },
+    "actions": {
+      "addNew": "新增報價單"
+    },
+    "filters": {
+      "draft": "草稿",
+      "sent": "已發送",
+      "signed": "已簽署",
+      "all": "所有"
+    },
+    "emptyState": {
+      "noQuotes": "尚未有報價單",
+      "noResults": "找不到報價單",
+      "startAdding": "建立一張報價單以開始。",
+      "tryDifferentSearch": "請調整搜尋關鍵字。"
+    },
+    "list": {
+      "status": {
+        "draft": "草稿",
+        "sent": "已發送",
+        "expired": "已過期",
+        "signed": "已簽署"
+      },
+      "item": {
+        "title": "報價單號碼 {{number}} {{title}}",
+        "client": "客戶",
+        "issued": "已發行",
+        "validUntil": "有效期至",
+        "totalHT": "總價 （未含税）",
+        "totalTTC": "總價 （含税）"
+      },
+      "tooltips": {
+        "downloadPdf": "下載PDF檔案",
+        "edit": "編輯報價單",
+        "sendSignature": "發送以供簽署",
+        "resendSignature": "重新發送以供簽署",
+        "createInvoice": "從報價單建立發票",
+        "delete": "刪除報價單",
+        "view": "查看報價單詳情"
+      },
+      "actions": {
+        "addNew": "新增報價單"
+      },
+      "messages": {
+        "sendSignatureError": "無法發送報價單以供簽署",
+        "sendSignatureSuccess": "已發出報價單",
+        "invoiceCreated": "已根據報價單成功建立發票",
+        "invoiceCreateError": "無法根據報價單建立發票"
+      },
+      "title": "所有報價單",
+      "description": "Manage and view all your quotes in one place."
+    },
+    "progression": {
+      "title": "Progression",
+      "emptyState": "No quotes to display in progression.",
+      "noAction": "No action",
+      "steps": {
+        "draft": "草稿",
+        "sent": "已發送",
+        "signed": "已簽署"
+      },
+      "stepLabel": "第{{current}}步 / 共 {{total}} 步",
+      "actions": {
+        "send": "發送",
+        "resend": "重新發送",
+        "createInvoice": "建立發票"
+      },
+      "confirmations": {
+        "send": {
+          "title": "發送報價單",
+          "description": "你確定要將報價單 {{number}} 發送給 {{client}} 嗎？"
+        },
+        "resend": {
+          "title": "重新",
+          "description": "你確定要將報價單 {{number}} 重新發送給 {{client}} 嗎？"
+        },
+        "cancel": "取消",
+        "confirm": "確定"
+      }
+    },
+    "views": {
+      "list": "清單",
+      "table": "列表"
+    },
+    "table": {
+      "columns": {
+        "number": "號碼",
+        "client": "客戶",
+        "status": "狀態",
+        "totalTTC": "含税總價",
+        "createdAt": "建立於",
+        "validUntil": "有效期至"
+      },
+      "filters": {
+        "client": "客戶",
+        "clientPlaceholder": "所有客戶",
+        "clientNoResults": "找不到客戶",
+        "year": "年",
+        "month": "月",
+        "allYears": "所有年份",
+        "allMonths": "所有月份"
+      },
+      "actions": {
+        "export": "匯出"
+      },
+      "emptyState": "找不到符合篩選條件的報價單。"
+    },
+    "createInvoiceDialog": {
+      "title": "從報價單建立發票",
+      "description": "從報價單 {{number}} 中選取要開立發票的項目。",
+      "percentageLabel": "Percentage to invoice",
+      "amountLabel": "Amount to invoice",
+      "maxPercentageHint": "Up to {{percent}}% of the quote can still be invoiced.",
+      "alreadyInvoicedBadge": "Already invoiced",
+      "remainingLabel": "Remaining: {{remaining}}",
+      "remainingTotalLabel": "{{amount}} {{currency}} remaining",
+      "totalSelectedLabel": "Total: {{amount}} {{currency}}",
+      "percentOfQuoteLabel": "{{percent}}% of quote",
+      "itemAmountLabel": "{{amount}} {{currency}}",
+      "actions": {
+        "confirm": "建立發票",
+        "cancel": "取消"
+      },
+      "errors": {
+        "quoteFullyInvoiced": "此報價單已全額開立發票。",
+        "quantityExceedsRemaining": "要求的數量超過了剩餘可開立發票的數量。"
+      },
+      "fields": {
+        "quantity": {
+          "label": "數量"
+        }
+      }
+    },
+    "upsert": {
+      "title": {
+        "create": "新增報價單",
+        "edit": "編輯報價單"
+      },
+      "form": {
+        "title": {
+          "label": "標題",
+          "placeholder": "輸入報價單標題"
+        },
+        "client": {
+          "label": "客戶",
+          "placeholder": "選擇客戶",
+          "errors": {
+            "required": "請選擇一個客戶"
+          },
+          "noOptions": "沒有客戶，請先建立一個客戶。"
+        },
+        "currency": {
+          "label": "貨幣"
+        },
+        "discountRate": {
+          "label": "折扣 (%)",
+          "placeholder": "輸入優惠率",
+          "description": "Applied before VAT is calculated.",
+          "errors": {
+            "required": "請輸入優惠率",
+            "min": "優惠率不能為負數",
+            "max": "優惠率不能超過100%"
+          }
+        },
+        "validUntil": {
+          "label": "有效期至",
+          "placeholder": "輸入有效期"
+        },
+        "items": {
+          "label": "Quote Items",
+          "addItem": "Add Item",
+          "name": {
+            "placeholder": "Item name",
+            "errors": {
+              "required": "Name is required"
+            }
+          },
+          "description": {
+            "placeholder": "Item description",
+            "hint": "Tip: use **bold** and *italic* for emphasis.",
+            "errors": {
+              "required": "Description is required"
+            }
+          },
+          "quantity": {
+            "placeholder": "數量",
+            "unit": "件",
+            "errors": {
+              "required": "必須輸入數量",
+              "min": "數量最少為1",
+              "invalid": "無效數量"
+            }
+          },
+          "unitPrice": {
+            "placeholder": "單價",
+            "errors": {
+              "required": "必須輸入單價",
+              "min": "單價必須為正數",
+              "invalid": "無效單價"
+            }
+          },
+          "vatRate": {
+            "placeholder": "增值税率",
+            "errors": {
+              "required": "必須輸入增值税率",
+              "min": "增值税率必須為正數"
+            }
+          }
+        },
+        "notes": {
+          "label": "備註",
+          "placeholder": "額外備註或條款"
+        },
+        "paymentMethod": {
+          "label": "付款方式",
+          "placeholder": "選擇收款方式",
+          "description": "此報價單的偏好收款方式（例如：銀行轉帳、支票等）"
+        },
+        "paymentDetails": {
+          "label": "詳細收款方式",
+          "placeholder": "輸入詳細收款方式",
+          "description": "付款補充資訊（例如：IBAN、說明等）"
+        }
+      },
+      "actions": {
+        "cancel": "取消",
+        "create": "建立報價單",
+        "save": "儲存變更"
+      },
+      "messages": {
+        "saveError": "無法儲存報價單",
+        "updateSuccess": "已更新報價單",
+        "updateError": "發生錯誤"
+      }
+    },
+    "view": {
+      "title": "報價單 {{number}}",
+      "description": "檢視報價單詳細內容",
+      "status": {
+        "draft": "草稿",
+        "sent": "已發送",
+        "expired": "已過期",
+        "signed": "已簽署"
+      },
+      "fields": {
+        "title": "標題",
+        "status": "狀態",
+        "createdAt": "建立於",
+        "validUntil": "有效期至",
+        "signedAt": "簽署日期",
+        "client": "客戶",
+        "signedBy": "簽署人",
+        "discountRate": "優惠率",
+        "discountAmount": "優惠額",
+        "totalHT": "總價 （未含税）",
+        "totalVAT": "VAT Amount",
+        "totalTTC": "總價 （含税）",
+        "signature": "簽署"
+      }
+    },
+    "sendConfirmation": {
+      "title": "發送報價單以供簽署",
+      "description": "此報價單將寄送至客戶的電子郵件地址，以供簽署。",
+      "emailLabel": "收件人：",
+      "confirm": "發送",
+      "cancel": "取消"
+    },
+    "delete": {
+      "title": "刪除報價單",
+      "description": "你確定要刪除這份報價單嗎？此動作無法復原。",
+      "actions": {
+        "cancel": "取消",
+        "delete": "刪除報價單"
+      },
+      "messages": {
+        "error": "無法刪除報價單"
+      }
+    },
+    "pdf": {
+      "title": "報價單 {{number}} - PDF",
+      "edit": {
+        "toggle": "編輯",
+        "saveQuote": "保存報價單",
+        "saveSettings": "保存設置",
+        "fitToWidth": "符合寬度"
+      }
+    },
+    "header": {
+      "subtitle": "管理報價單",
+      "count": "{{count}} quotes {{found}}",
+      "found": "已找到"
+    },
+    "stats": {
+      "total": "報價單數量",
+      "draft": "草稿",
+      "signed": "已簽署"
+    }
+  },
+  "invoices": {
+    "search": {
+      "placeholder": "Search invoices..."
+    },
+    "actions": {
+      "addNew": "Add New Invoice"
+    },
+    "filters": {
+      "all": "All",
+      "oneTime": "One-time",
+      "recurring": "Recurring",
+      "kinds": {
+        "invoice": "Invoices",
+        "credit_note": "Credit notes",
+        "debit_note": "Debit notes",
+        "corrective_invoice": "Corrective invoices",
+        "proforma": "Pro forma",
+        "deposit": "Deposits",
+        "final": "Final invoices"
+      }
+    },
+    "progression": {
+      "title": "Progression",
+      "emptyState": "No invoices to display in progression.",
+      "steps": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "pendingClearance": "Pending clearance",
+        "cleared": "Cleared",
+        "delivered": "Delivered",
+        "sent": "Sent",
+        "paid": "Paid",
+        "archived": "Archived",
+        "partiallyPaid": "Partially paid",
+        "cancelled": "Cancelled",
+        "corrected": "Corrected"
+      },
+      "percentPaid": "{{percent}}% paid",
+      "stepLabel": "Step {{current}} / {{total}}",
+      "noNumberYet": "No number yet",
+      "actions": {
+        "issue": "Issue",
+        "send": "Send",
+        "resend": "Resend",
+        "paymentReceived": "Payment received",
+        "archive": "Archive"
+      },
+      "confirmations": {
+        "send": {
+          "title": "Send invoice",
+          "description": "Are you sure you want to send invoice {{number}} to {{client}}?"
+        },
+        "resend": {
+          "title": "Resend invoice",
+          "description": "Are you sure you want to resend invoice {{number}} to {{client}}?"
+        },
+        "paymentReceived": {
+          "title": "Payment received",
+          "description": "Are you sure you received payment for invoice {{number}}?"
+        },
+        "archive": {
+          "title": "Archive invoice",
+          "description": "Are you sure you want to archive invoice {{number}}? This action is irreversible, you won't be able to undo it."
+        },
+        "confirm": "Confirm",
+        "cancel": "Cancel"
+      },
+      "noAction": "No action"
+    },
+    "views": {
+      "list": "List",
+      "table": "Table"
+    },
+    "table": {
+      "columns": {
+        "number": "Number",
+        "client": "Client",
+        "status": "Status",
+        "totalTTC": "Total (incl. tax)",
+        "createdAt": "Created on",
+        "dueDate": "Due date"
+      },
+      "filters": {
+        "client": "Client",
+        "clientPlaceholder": "All clients",
+        "clientNoResults": "No client found",
+        "year": "Year",
+        "month": "Month",
+        "allYears": "All years",
+        "allMonths": "All months"
+      },
+      "actions": {
+        "export": "Export"
+      },
+      "emptyState": "No invoices match these filters."
+    },
+    "statusFilters": {
+      "draft": "Draft",
+      "issued": "Issued",
+      "sent": "Sent",
+      "paid": "Paid",
+      "archived": "Archived",
+      "cancelled": "Cancelled",
+      "corrected": "Corrected",
+      "all": "All",
+      "rejected": "Failed"
+    },
+    "emptyState": {
+      "noInvoices": "No invoices yet",
+      "noResults": "No invoices found",
+      "startAdding": "Get started by creating your first invoice.",
+      "tryDifferentSearch": "Try adjusting your search terms."
+    },
+    "list": {
+      "status": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "sent": "Sent",
+        "unpaid": "Unpaid",
+        "overdue": "Overdue",
+        "paid": "Paid",
+        "upcoming": "Upcoming",
+        "archived": "Archived",
+        "cancelled": "Cancelled",
+        "corrected": "Corrected",
+        "pending_clearance": "Pending Clearance",
+        "cleared": "Cleared",
+        "rejected": "Rejected",
+        "refused": "Refused by buyer",
+        "transmission_failed": "Not transmitted"
+      },
+      "item": {
+        "title": "Invoice {{number}} {{title}}",
+        "upcomingTitle": "Next invoice - {{client}}",
+        "client": "Client",
+        "issued": "Issued",
+        "due": "Due",
+        "nextInvoiceDate": "Next invoice on",
+        "payment": "Payment",
+        "totalHT": "Total (excl. VAT)",
+        "totalTTC": "Total (incl. VAT)"
+      },
+      "tooltips": {
+        "exportPdf": "Export PDF",
+        "downloadPdf": "Download PDF",
+        "edit": "Edit invoice",
+        "delete": "Delete invoice",
+        "issue": "Issue invoice",
+        "creditNote": "Issue credit note",
+        "cancel": "Cancel invoice",
+        "sendByEmail": "Send invoice by email"
+      },
+      "actions": {
+        "addNew": "Add New Invoice",
+        "downloadPdf": "Download PDF",
+        "downloadXml": "Download XML"
+      },
+      "messages": {
+        "markAsPaidSuccess": "Invoice marked as paid successfully",
+        "markAsPaidError": "Failed to mark invoice as paid",
+        "sendByEmailSuccess": "Invoice has been sent to customer",
+        "archiveSuccess": "Invoice archived successfully",
+        "archiveError": "Failed to archive invoice",
+        "issueSuccess": "Invoice issued successfully",
+        "issueError": "Failed to issue invoice",
+        "correctSuccess": "Credit note issued",
+        "correctError": "Failed to issue credit note",
+        "cancelSuccess": "Invoice cancelled",
+        "cancelError": "Failed to cancel invoice",
+        "sendByEmailError": "Failed to send the invoice by email",
+        "sendSubmitted": "Submitted for transmission — the status will update when the platform answers."
+      },
+      "title": "All Invoices",
+      "description": "Manage and view all your invoices in one place.",
+      "downloadFormats": {
+        "pdf": "Standard PDF",
+        "facturx": "Factur-X",
+        "zugferd": "ZUGFeRD",
+        "xrechnung": "XRechnung",
+        "ubl": "UBL",
+        "cii": "CII"
+      }
+    },
+    "upsert": {
+      "title": {
+        "create": "Create New Invoice",
+        "edit": "Edit Invoice"
+      },
+      "tabs": {
+        "invoice": "Invoice",
+        "recurring": "Recurring Invoice",
+        "proforma": "Proforma",
+        "final": "Final Invoice"
+      },
+      "form": {
+        "quote": {
+          "label": "From Quote",
+          "placeholder": "Select a quote",
+          "errors": {
+            "required": "Please select a quote"
+          }
+        },
+        "client": {
+          "label": "Client",
+          "placeholder": "Select a client",
+          "errors": {
+            "required": "Please select a client"
+          },
+          "noOptions": "No clients available. Please create a client first."
+        },
+        "currency": {
+          "label": "Currency"
+        },
+        "discountRate": {
+          "label": "Discount (%)",
+          "placeholder": "Enter discount percentage",
+          "description": "Applied before VAT is calculated.",
+          "errors": {
+            "required": "Discount rate is required",
+            "min": "Discount cannot be negative",
+            "max": "Discount cannot exceed 100%"
+          }
+        },
+        "dueDate": {
+          "label": "Due Date",
+          "placeholder": "Select due date"
+        },
+        "items": {
+          "label": "Invoice Items",
+          "addItem": "Add Item",
+          "name": {
+            "placeholder": "Item name",
+            "errors": {
+              "required": "Name is required"
+            }
+          },
+          "description": {
+            "placeholder": "Item description",
+            "hint": "Tip: use **bold** and *italic* for emphasis.",
+            "errors": {
+              "required": "Description is required"
+            }
+          },
+          "quantity": {
+            "placeholder": "Qty",
+            "unit": "pcs",
+            "errors": {
+              "required": "Quantity is required",
+              "min": "Quantity must be at least 1",
+              "invalid": "Invalid quantity"
+            }
+          },
+          "unitPrice": {
+            "placeholder": "Unit price",
+            "errors": {
+              "required": "Unit price is required",
+              "min": "Unit price must be positive",
+              "invalid": "Invalid unit price"
+            }
+          },
+          "vatRate": {
+            "placeholder": "VAT %",
+            "errors": {
+              "required": "VAT rate is required",
+              "min": "VAT rate must be positive"
+            }
+          },
+          "type": {
+            "label": "Type",
+            "hour": "Hour",
+            "day": "Day",
+            "deposit": "Deposit/Down payment",
+            "service": "Service",
+            "product": "Product"
+          },
+          "vatCategory": {
+            "label": "VAT category",
+            "auto": "Decide automatically",
+            "exempt": "Exempt (E)",
+            "zeroRated": "Zero-rated (Z)",
+            "outOfScope": "Outside the scope of VAT (O)",
+            "hint": "A 0% rate does not say which of these it is. Leave it automatic unless you know."
+          },
+          "vatExemptionReason": {
+            "label": "Reason",
+            "placeholder": "e.g. Exempt under Article 261-4-4 of the CGI",
+            "hint": "Required for exempt and out-of-scope lines. The legal basis, or its VATEX code."
+          }
+        },
+        "notes": {
+          "label": "Notes",
+          "placeholder": "Additional notes or terms"
+        },
+        "paymentMethod": {
+          "label": "Payment Method",
+          "placeholder": "Select payment method",
+          "description": "Preferred payment method for this quote (e.g., Bank Transfer, Check, etc.)"
+        },
+        "deposits": {
+          "label": "Linked Deposits",
+          "description": "Select deposit invoices to deduct from this final invoice.",
+          "selected": "{{count}} deposit(s) selected — total: {{total}}",
+          "none": "No unlinked deposit invoices found for this client."
+        },
+        "paymentDetails": {
+          "label": "Payment Details",
+          "placeholder": "Enter payment details",
+          "description": "Additional information for payment (e.g., IBAN, instructions, etc.)"
+        }
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "create": "Create Invoice",
+        "save": "Save Changes",
+        "createProforma": "Create Proforma",
+        "createFinal": "Create Final Invoice"
+      },
+      "messages": {
+        "finalError": "Failed to create final invoice",
+        "proformaError": "Failed to create proforma invoice",
+        "saveError": "Failed to save invoice"
+      }
+    },
+    "view": {
+      "title": "Invoice {{number}}",
+      "description": "View all details of this invoice.",
+      "status": {
+        "draft": "Draft",
+        "issued": "Issued",
+        "sent": "Sent",
+        "unpaid": "Unpaid",
+        "overdue": "Overdue",
+        "paid": "Paid",
+        "archived": "Archived",
+        "cancelled": "Cancelled",
+        "corrected": "Corrected",
+        "pending_clearance": "Pending Clearance",
+        "cleared": "Cleared",
+        "rejected": "Rejected by the authority",
+        "refused": "Refused by the buyer",
+        "transmission_failed": "Not transmitted"
+      },
+      "fields": {
+        "number": "Invoice Number",
+        "title": "Title",
+        "status": "Status",
+        "createdAt": "Created",
+        "dueDate": "Due Date",
+        "paidAt": "Paid At",
+        "updatedAt": "Updated",
+        "client": "Client",
+        "paymentMethod": "Payment Method",
+        "discountRate": "Discount Rate",
+        "discountAmount": "Discount Amount",
+        "totalHT": "Total (excl. VAT)",
+        "totalVAT": "VAT Amount",
+        "totalTTC": "Total (incl. VAT)",
+        "notes": "Notes",
+        "complianceStatus": "Compliance Status",
+        "correctsInvoice": "Corrects Invoice",
+        "corrections": "Corrections",
+        "linkedDeposits": "Linked Deposit Invoices",
+        "totalDeposited": "Total Deposited"
+      },
+      "messages": {
+        "cancellationNotAllowed": "Cancellation not allowed"
+      },
+      "actions": {
+        "edit": "Edit Draft",
+        "creditNote": "Credit Note",
+        "debitNote": "Debit note",
+        "correctiveInvoice": "Corrective Invoice",
+        "cancel": "Cancel",
+        "cancelAndReplace": "Cancel & Replace",
+        "send": "Send",
+        "convertToInvoice": "Convert to Invoice",
+        "convertToInvoiceSuccess": "Proforma converted to invoice",
+        "deposit": "Issue Deposit Invoice",
+        "correctSuccess": "Correction issued",
+        "correctError": "Failed to issue correction",
+        "cancelSuccess": "Invoice cancelled",
+        "cancelError": "Failed to cancel invoice",
+        "cancelAndReplaceSuccess": "Invoice cancelled and replaced",
+        "cancelAndReplaceError": "Failed to cancel and replace",
+        "sendSuccess": "Invoice sent",
+        "sendError": "Failed to send invoice",
+        "sendByEmail": "Send by email",
+        "submitClearance": "Submit for clearance",
+        "sendViaPeppol": "Send via Peppol",
+        "sendToPortal": "Send to portal",
+        "print": "Print",
+        "awaitingClearance": "Awaiting clearance from the authority",
+        "awaitingBuyerResponse": "Awaiting buyer response",
+        "awaitingDelivery": "Awaiting delivery confirmation",
+        "refreshStatus": "Refresh status",
+        "refreshStatusError": "Failed to refresh status",
+        "refreshStatusSuccess": "Status refreshed",
+        "retryTransmission": "Retry",
+        "retryTransmissionError": "Failed to retry",
+        "retryTransmissionSuccess": "Retry submitted",
+        "sendSubmitted": "Submitted for transmission — the status will update when the platform answers.",
+        "correctionAfterSend": "This document is frozen and has not been sent yet (status: {{status}}). Send it, and the correcting documents your country allows will appear here."
+      },
+      "rejected": {
+        "title": "Rejected by the authority",
+        "body": "This invoice was not accepted. It has not been legally issued.",
+        "reason": "Reason given"
+      },
+      "refused": {
+        "title": "Refused by the buyer",
+        "body": "The buyer declined this invoice. Issue a corrective invoice to resolve it.",
+        "reason": "Reason given"
+      },
+      "transmissionFailed": {
+        "title": "Not transmitted",
+        "body": "This invoice never reached the authority. It has not been legally issued. Retry transmission once the channel is configured.",
+        "reason": "Reason given"
+      },
+      "compliance": {
+        "cancellation": {
+          "title": "Cancelling this invoice",
+          "notAllowedByCountry": "Cancellation is not available in this country — issue a credit note instead.",
+          "window": "There is a time limit.",
+          "windowHours": "It can only be cancelled within {{hours}} hours of being issued.",
+          "windowUntil": "It can only be cancelled until {{deadline}}.",
+          "windowExpired": "The cancellation window closed on {{deadline}}.",
+          "authorityAck": "It is not final until the tax authority acknowledges it.",
+          "buyerConsent": "The buyer has to agree before it takes effect."
+        },
+        "archival": {
+          "title": "Retention",
+          "retention": "This document must be kept for {{years}} years.",
+          "residency": "It must be stored in {{country}}.",
+          "integrity": {
+            "HASH_CHAIN": "It is chained to the previous document, so it cannot be altered afterwards.",
+            "SIGNED": "It is electronically signed, so any alteration is detectable."
+          }
+        },
+        "obligations": {
+          "title": "What this operation obliges you to",
+          "layer": {
+            "ISSUANCE": "Issuing",
+            "RECEPTION": "Receiving",
+            "ARCHIVAL": "Archiving"
+          },
+          "deadline": "within {{value}}",
+          "notSourced": "no deadline established — not sourced",
+          "blocking": "(the invoice is not valid until this clears)",
+          "unit": {
+            "HOURS": "{{count}} hours",
+            "HOURS_one": "{{count}} hour",
+            "DAYS": "{{count}} days",
+            "DAYS_one": "{{count}} day",
+            "YEARS": "{{count}} years",
+            "YEARS_one": "{{count}} year"
+          }
+        }
+      }
+    },
+    "sendConfirmation": {
+      "title": {
+        "EMAIL": "Send invoice by email",
+        "CLEARANCE": "Submit invoice for clearance",
+        "PORTAL": "Send invoice to the platform",
+        "PEPPOL": "Send invoice via Peppol",
+        "PRINT": "Print invoice"
+      },
+      "description": {
+        "EMAIL": "This invoice will be sent to the client's email address.",
+        "CLEARANCE": "This invoice will be submitted to the tax authority. It is not valid until the authority clears it.",
+        "PORTAL": "This invoice will be sent to your accredited platform. No email is sent to the client.",
+        "PEPPOL": "This invoice will be delivered through the Peppol network.",
+        "PRINT": "This invoice will be prepared for printing."
+      },
+      "emailLabel": "Recipient:",
+      "confirm": "Send",
+      "cancel": "Cancel"
+    },
+    "paymentReceived": {
+      "title": "Payment received",
+      "description": "Enter the amount received for this invoice.",
+      "percentLabel": "{{percent}}% of the invoice will be paid",
+      "fields": {
+        "amount": {
+          "label": "Amount received",
+          "placeholder": "Enter the amount received",
+          "errors": {
+            "required": "Amount must be greater than 0",
+            "tooHigh": "Amount cannot exceed the remaining balance"
+          }
+        }
+      },
+      "actions": {
+        "confirm": "Confirm",
+        "cancel": "Cancel"
+      }
+    },
+    "delete": {
+      "title": "Delete Invoice",
+      "description": "Are you sure you want to delete this invoice? This action cannot be undone.",
+      "actions": {
+        "cancel": "Cancel",
+        "delete": "Delete Invoice"
+      },
+      "messages": {
+        "error": "Failed to delete invoice"
+      }
+    },
+    "pdf": {
+      "title": "Invoice {{number}} - PDF"
+    },
+    "deposit": {
+      "title": "Issue Deposit Invoice",
+      "description": "Create a standalone deposit invoice (facture d'acompte).",
+      "form": {
+        "amount": {
+          "label": "Deposit Amount",
+          "placeholder": "Enter deposit amount",
+          "errors": {
+            "required": "Amount is required",
+            "min": "Amount must be greater than 0"
+          }
+        },
+        "notes": {
+          "placeholder": "Optional notes for the deposit invoice"
+        }
+      },
+      "actions": {
+        "create": "Create Deposit Invoice"
+      },
+      "messages": {
+        "success": "Deposit invoice created",
+        "error": "Failed to create deposit invoice"
+      }
+    },
+    "header": {
+      "subtitle": "Manage your invoices",
+      "count": "{{count}} invoices {{found}}",
+      "found": "found"
+    },
+    "stats": {
+      "total": "Total Invoices",
+      "sent": "Sent",
+      "paid": "Paid"
+    }
+  },
+  "recurringInvoices": {
+    "frequency": {
+      "weekly": "Every week",
+      "biweekly": "Every 2 weeks",
+      "monthly": "Every month",
+      "bimonthly": "Every 2 months",
+      "quarterly": "Every 3 months",
+      "quadmonthly": "Every 4 months",
+      "semiannually": "Every 6 months",
+      "annually": "Every year"
+    },
+    "list": {
+      "actions": {
+        "addNew": "Add New Recurring Invoice"
+      },
+      "item": {
+        "client": "Client",
+        "payment": "Payment Method",
+        "frequency": "Frequency",
+        "totalTTC": "Total (incl. VAT)",
+        "nextRun": "Next Run",
+        "lastRun": "Last Run",
+        "generatedCount": "Generated",
+        "paused": "Paused",
+        "autoIssue": "Auto-Issue",
+        "autoSend": "Auto-Send",
+        "skipNext": "Skip Next",
+        "totalHT": "Total (excl. VAT)"
+      },
+      "tooltips": {
+        "view": "View Details",
+        "edit": "Edit",
+        "pause": "Pause",
+        "resume": "Resume",
+        "skipNext": "Skip Next Cycle",
+        "endNow": "End Now",
+        "delete": "Delete"
+      },
+      "messages": {
+        "pauseSuccess": "Recurring invoice paused",
+        "resumeSuccess": "Recurring invoice resumed",
+        "skipNextSuccess": "Next cycle will be skipped",
+        "endNowSuccess": "Recurring invoice ended",
+        "endNowError": "Failed to end recurring invoice",
+        "pauseError": "Failed to pause recurring invoice",
+        "resumeError": "Failed to resume recurring invoice",
+        "skipNextError": "Failed to skip next cycle",
+        "manual_process_success": "Manual process triggered successfully",
+        "manual_process_error": "Error triggering manual process"
+      },
+      "title": "Recurring Invoices",
+      "description": "Manage your recurring invoices and automate billing."
+    },
+    "upsert": {
+      "title": {
+        "create": "Create New Recurring Invoice",
+        "edit": "Edit Recurring Invoice"
+      },
+      "form": {
+        "quote": {
+          "label": "From Quote",
+          "placeholder": "Select a quote"
+        },
+        "client": {
+          "label": "Client",
+          "placeholder": "Select a client",
+          "errors": {
+            "required": "Please select a client"
+          },
+          "noOptions": "No clients available. Please create a client first."
+        },
+        "currency": {
+          "label": "Currency"
+        },
+        "notes": {
+          "label": "Notes",
+          "placeholder": "Additional notes or terms"
+        },
+        "paymentMethod": {
+          "label": "Payment Method",
+          "placeholder": "Select payment method",
+          "description": "Preferred payment method for this recurring invoice (e.g., Bank Transfer, Check, etc.)"
+        },
+        "frequency": {
+          "label": "Frequency",
+          "placeholder": "Select frequency",
+          "description": "How often invoices will be generated",
+          "errors": {
+            "required": "Frequency is required"
+          }
+        },
+        "count": {
+          "label": "Occurrences",
+          "placeholder": "Enter number of occurrences",
+          "description": "Total number of times the invoice will be generated (empty for infinite recurrence)"
+        },
+        "until": {
+          "label": "End Date",
+          "placeholder": "Select end date",
+          "description": "Date when the recurring invoice will stop being generated (leave empty for infinite recurrence)"
+        },
+        "autoIssue": {
+          "label": "Auto Issue",
+          "description": "Automatically assign a number and issue the invoice when generated (DRAFT → ISSUED)"
+        },
+        "autoSend": {
+          "label": "Auto Send",
+          "description": "Automatically send the recurring invoice to the client when generated"
+        },
+        "items": {
+          "label": "Recurring Invoice Items",
+          "addItem": "Add Item",
+          "name": {
+            "placeholder": "Item name",
+            "errors": {
+              "required": "Name is required"
+            }
+          },
+          "description": {
+            "placeholder": "Item description",
+            "hint": "Tip: use **bold** and *italic* for emphasis.",
+            "errors": {
+              "required": "Description is required"
+            }
+          },
+          "quantity": {
+            "placeholder": "Qty",
+            "unit": "pcs",
+            "errors": {
+              "required": "Quantity is required",
+              "min": "Quantity must be at least 1",
+              "invalid": "Invalid quantity"
+            }
+          },
+          "unitPrice": {
+            "placeholder": "Unit price",
+            "errors": {
+              "required": "Unit price is required",
+              "min": "Unit price must be positive",
+              "invalid": "Invalid unit price"
+            }
+          },
+          "vatRate": {
+            "placeholder": "VAT %",
+            "errors": {
+              "required": "VAT rate is required",
+              "min": "VAT rate must be positive"
+            }
+          },
+          "type": {
+            "label": "Type",
+            "hour": "Hour",
+            "day": "Day",
+            "deposit": "Deposit/Down payment",
+            "service": "Service",
+            "product": "Product"
+          },
+          "vatCategory": {
+            "label": "VAT category",
+            "auto": "Decide automatically",
+            "exempt": "Exempt (E)",
+            "zeroRated": "Zero-rated (Z)",
+            "outOfScope": "Outside the scope of VAT (O)",
+            "hint": "A 0% rate does not say which of these it is. Leave it automatic unless you know."
+          },
+          "vatExemptionReason": {
+            "label": "Reason",
+            "placeholder": "e.g. Exempt under Article 261-4-4 of the CGI",
+            "hint": "Required for exempt and out-of-scope lines. The legal basis, or its VATEX code."
+          }
+        },
+        "paymentDetails": {
+          "label": "Payment Details",
+          "placeholder": "Enter payment details",
+          "description": "Additional information for payment (e.g., IBAN, instructions, etc.)"
+        }
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "create": "Create Recurring Invoice",
+        "save": "Save Changes"
+      },
+      "messages": {
+        "saveError": "Failed to save recurring invoice"
+      }
+    },
+    "view": {
+      "title": "Recurring Invoice Details",
+      "description": "Overview of this recurring invoice template",
+      "fields": {
+        "client": "Client",
+        "paymentMethod": "Payment Method",
+        "frequency": "Frequency",
+        "nextRun": "Next Run",
+        "lastRun": "Last Run",
+        "generatedCount": "Generated Invoices",
+        "totalHT": "Total (excl. VAT)",
+        "totalVAT": "VAT",
+        "totalTTC": "Total (incl. VAT)",
+        "notes": "Notes",
+        "generatedInvoices": "Generated Invoices"
+      }
+    },
+    "delete": {
+      "actions": {
+        "cancel": "Cancel",
+        "delete": "Delete Recurring Invoice"
+      },
+      "description": "Are you sure you want to delete this recurring invoice? This action cannot be undone.",
+      "messages": {
+        "error": "Failed to delete recurring invoice"
+      },
+      "title": "Delete Recurring Invoice"
+    },
+    "emptyState": {
+      "noInvoices": "No recurring invoices yet",
+      "startAdding": "Get started by creating your first recurring invoice."
+    },
+    "actions": {
+      "addNew": "Add New Recurring Invoice"
+    }
+  },
+  "account": {
+    "pageTitle": "我的帳戶",
+    "nav": {
+      "profile": "個人資料",
+      "security": "安全性",
+      "preferences": "偏好設定",
+      "danger": "高風險操作"
+    },
+    "preferences": {
+      "language": {
+        "title": "語言",
+        "description": "選擇介面語言。標有「測試版」的語言可能只翻譯了部分內容，或包含機器翻譯。",
+        "saveError": "此裝置的語言已變更，但無法儲存至帳戶。其他裝置的語言設定不會同步。"
+      },
+      "theme": {
+        "title": "外觀",
+        "description": "選擇 Invoicerr 在此裝置上的外觀。"
+      }
+    }
+  },
+  "sidebar": {
+    "navigation": {
+      "dashboard": "總覽",
+      "clients": "客戶",
+      "articles": "商品與服務",
+      "timeTracking": "工時記錄",
+      "bankReconciliation": "銀行對帳",
+      "paymentMethods": "付款方式",
+      "declarations": "申報",
+      "stats": "統計",
+      "settings": "設定",
+      "documents": "文件"
+    },
+    "groups": {
+      "data": "資料",
+      "account": "帳戶"
+    },
+    "documents": {
+      "empty": "此公司所在的國家或地區目前沒有可用的文件類型。"
+    },
+    "company": {
+      "plan": "公司",
+      "switcherLabel": "你的公司",
+      "createNew": "新增公司",
+      "manage": "管理公司"
+    },
+    "menu": "選單",
+    "theme": {
+      "toggleTheme": "切換外觀",
+      "light": "淺色",
+      "dark": "深色",
+      "system": "跟隨系統"
+    },
+    "userMenu": {
+      "account": "我的帳戶",
+      "logout": "登出"
+    },
+    "companyDialog": {
+      "title": "完成公司設定",
+      "description": "請填妥公司資料以繼續使用 Invoicerr。",
+      "goButton": "前往公司設定"
+    },
+    "version": {
+      "updateAvailable": "有可用更新",
+      "updateTooltip": "{{version}} 已推出，點擊查看版本說明"
+    },
+    "mobile": {
+      "more": "更多",
+      "navLabel": "主要功能",
+      "home": "首頁"
+    }
+  },
+  "component": {
+    "country-select": {
+      "placeholder": "選擇國家或地區",
+      "searchPlaceholder": "搜尋國家或地區…",
+      "noResults": "找不到符合的國家或地區"
+    },
+    "document-language-select": {
+      "automatic": "自動",
+      "languages": {
+        "zh-Hant": "繁體中文"
+      }
+    }
+  },
+  "common": {
+    "fieldHelp": {
+      "trigger": "顯示說明",
+      "triggerFor": "查看「{{field}}」的說明"
+    },
+    "fieldLock": {
+      "trigger": "為甚麼此欄位無法編輯？",
+      "triggerFor": "為甚麼「{{field}}」無法編輯？"
+    },
+    "loading": "載入中…",
+    "finish": "完成",
+    "cancel": "取消",
+    "close": "關閉",
+    "previous": "上一步",
+    "next": "繼續",
+    "back": "返回",
+    "clearFilterNamed": "清除「{{label}}」篩選條件",
+    "units": {
+      "day": "日",
+      "week": "週",
+      "month": "月",
+      "year": "年"
+    },
+    "markdownNotes": {
+      "edit": "編輯",
+      "preview": "預覽",
+      "hint": "支援 Markdown"
+    },
+    "vatRates": {
+      "selectAriaLabel": "增值稅率",
+      "customOption": "自訂稅率…",
+      "backToList": "從清單選擇",
+      "unavailable": {
+        "notAVatSystem": "此國家或地區未徵收增值稅或商品及服務稅，請手動輸入稅率。",
+        "destinationBasedSystem": "稅率取決於買方所在地或交易目的地，請手動輸入。",
+        "noCatalogYet": "此國家或地區尚無可用的稅率清單，請手動輸入稅率。"
+      }
+    },
+    "emptyState": {
+      "noResultsTitle": "沒有結果",
+      "noResultsHint": "請試用其他搜尋字詞或篩選條件。",
+      "clearFilters": "清除篩選條件",
+      "clearSearch": "清除搜尋",
+      "loadErrorTitle": "無法載入清單",
+      "loadErrorHint": "請檢查網絡連線後重試。",
+      "retry": "重試"
+    },
+    "formPage": {
+      "edit": "編輯",
+      "preview": "預覽"
+    },
+    "save": "儲存"
+  },
+  "documents": {
+    "custom": {
+      "receivedInvoiceUpload": {
+        "ocrPending": "正在讀取文件…完成後會自動填入欄位。你可以先手動輸入。"
+      }
+    }
+  }
+}

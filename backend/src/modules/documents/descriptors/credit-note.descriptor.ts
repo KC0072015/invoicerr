@@ -251,6 +251,12 @@ export function buildCreditNoteDescriptor(): DocumentTypeDescriptor {
           '{totalGross}.\n\n' +
           'Com os melhores cumprimentos,\n{companyName}',
       },
+      'zh-Hant': {
+        subject: '{companyName} 的{typeLabel} {displayNumber}',
+        body:
+          '附件為 {companyName} 的{typeLabel} {displayNumber}，總額為 {totalGross}。\n\n' +
+          '敬祝安好\n{companyName}',
+      },
     },
     // See contributions/credit-note-contributions.ts for the implementation, and its own header for
     // why 'statistics' ONLY — deliberately no 'dashboard' entry here: a credit note is rare, and a

@@ -20,7 +20,7 @@ import { RenderLanguage } from './supported-languages';
  *  4. `DEFAULT_RENDER_LANGUAGE` ('en').
  *
  * Case-insensitive and whitespace-tolerant on the way in, same as `resolveRecipientLanguage` — the
- * return value is always one of the six canonical lowercase codes `supported-languages.ts` names.
+ * return value is always a canonical catalog key from `supported-languages.ts`.
  *
  * The chain is literally the recipient's one, with the person's own locale in the client's seat, so
  * this delegates to it: a second copy of the same three steps could only ever drift.

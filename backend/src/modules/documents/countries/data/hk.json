@@ -1,0 +1,478 @@
+{
+  "countryCode": "HK",
+  "policy": {
+    "countryCode": "HK",
+    "documentTypes": [
+      "quote",
+      "invoice",
+      "credit-note",
+      "expense",
+      "received-invoice",
+      "purchase-order",
+      "goods-receipt"
+    ],
+    "rules": [
+      {
+        "typeId": "quote",
+        "actionId": "save-draft",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "send",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard private-sector document delivery in Invoicerr. Check the recipient agreement and any sector-specific delivery rule. Where statutory writing requirements apply, see the Electronic Transactions Ordinance (Cap. 553), sections 5 and 15, at https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/legal_framework/regulation/eto/ordinance/introduction/."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "convert-to-invoice",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "request-deposit",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "request-installments",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "duplicate",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "share-link",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard private-sector document delivery in Invoicerr. Check the recipient agreement and any sector-specific delivery rule. Where statutory writing requirements apply, see the Electronic Transactions Ordinance (Cap. 553), sections 5 and 15, at https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/legal_framework/regulation/eto/ordinance/introduction/."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "request-signature",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr quote-signature workflow. Check the signature method and recipient consent against Electronic Transactions Ordinance (Cap. 553), section 6, for the transaction concerned."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "accept-manually",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "quote",
+        "actionId": "delete",
+        "allowed": true,
+        "statuses": [
+          "draft"
+        ],
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr deletion behavior. Check whether the document is a business record that must be kept under Inland Revenue Ordinance (Cap. 112), section 51C."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "save-draft",
+        "allowed": true,
+        "statuses": [
+          "draft"
+        ],
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "send",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard private-sector document delivery in Invoicerr. Check the recipient agreement and any sector-specific delivery rule. Where statutory writing requirements apply, see the Electronic Transactions Ordinance (Cap. 553), sections 5 and 15, at https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/legal_framework/regulation/eto/ordinance/introduction/."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "validate",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "duplicate",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "record-payment",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "download-xml",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "export-accounting",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "share-link",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard private-sector document delivery in Invoicerr. Check the recipient agreement and any sector-specific delivery rule. Where statutory writing requirements apply, see the Electronic Transactions Ordinance (Cap. 553), sections 5 and 15, at https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/legal_framework/regulation/eto/ordinance/introduction/."
+        }
+      },
+      {
+        "typeId": "invoice",
+        "actionId": "delete",
+        "allowed": true,
+        "statuses": [
+          "draft"
+        ],
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr deletion behavior. Check whether the document is a business record that must be kept under Inland Revenue Ordinance (Cap. 112), section 51C."
+        }
+      },
+      {
+        "typeId": "credit-note",
+        "actionId": "save-draft",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "credit-note",
+        "actionId": "send",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard private-sector document delivery in Invoicerr. Check the recipient agreement and any sector-specific delivery rule. Where statutory writing requirements apply, see the Electronic Transactions Ordinance (Cap. 553), sections 5 and 15, at https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/legal_framework/regulation/eto/ordinance/introduction/."
+        }
+      },
+      {
+        "typeId": "credit-note",
+        "actionId": "share-link",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard private-sector document delivery in Invoicerr. Check the recipient agreement and any sector-specific delivery rule. Where statutory writing requirements apply, see the Electronic Transactions Ordinance (Cap. 553), sections 5 and 15, at https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/legal_framework/regulation/eto/ordinance/introduction/."
+        }
+      },
+      {
+        "typeId": "credit-note",
+        "actionId": "download-xml",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "credit-note",
+        "actionId": "delete",
+        "allowed": true,
+        "statuses": [
+          "draft"
+        ],
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr deletion behavior. Check whether the document is a business record that must be kept under Inland Revenue Ordinance (Cap. 112), section 51C."
+        }
+      },
+      {
+        "typeId": "expense",
+        "actionId": "save-draft",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "expense",
+        "actionId": "delete",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr deletion behavior. Check whether the document is a business record that must be kept under Inland Revenue Ordinance (Cap. 112), section 51C."
+        }
+      },
+      {
+        "typeId": "received-invoice",
+        "actionId": "receive",
+        "allowed": true,
+        "statuses": [
+          "received"
+        ],
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "received-invoice",
+        "actionId": "approve",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "received-invoice",
+        "actionId": "reject",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "received-invoice",
+        "actionId": "record-payment",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "received-invoice",
+        "actionId": "delete",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr deletion behavior. Check whether the document is a business record that must be kept under Inland Revenue Ordinance (Cap. 112), section 51C."
+        }
+      },
+      {
+        "typeId": "purchase-order",
+        "actionId": "save-draft",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "purchase-order",
+        "actionId": "send",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard private-sector document delivery in Invoicerr. Check the recipient agreement and any sector-specific delivery rule. Where statutory writing requirements apply, see the Electronic Transactions Ordinance (Cap. 553), sections 5 and 15, at https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/legal_framework/regulation/eto/ordinance/introduction/."
+        }
+      },
+      {
+        "typeId": "purchase-order",
+        "actionId": "cancel-order",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "purchase-order",
+        "actionId": "delete",
+        "allowed": true,
+        "statuses": [
+          "draft"
+        ],
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr deletion behavior. Check whether the document is a business record that must be kept under Inland Revenue Ordinance (Cap. 112), section 51C."
+        }
+      },
+      {
+        "typeId": "goods-receipt",
+        "actionId": "save-draft",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "goods-receipt",
+        "actionId": "record",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr workflow. Verify any sector-specific, contractual or record-keeping requirement relevant to this action."
+        }
+      },
+      {
+        "typeId": "goods-receipt",
+        "actionId": "delete",
+        "allowed": true,
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "Standard Invoicerr deletion behavior. Check whether the document is a business record that must be kept under Inland Revenue Ordinance (Cap. 112), section 51C."
+        }
+      }
+    ],
+    "notes": "Initial support for ordinary Hong Kong business documents. Cap. 622B requires companies to state their registered name on invoices (https://www.cr.gov.hk/en/faq/companies-ordinance/disclose-company-name-liability.htm). Under Inland Revenue Ordinance (Cap. 112), section 51C, relevant business records are retained for at least seven years after the transaction is completed (https://www.ird.gov.hk/eng/pdf/2026/BriefGuide20252026.pdf#page=33). The archive schema has no transaction-completion date, so no automatic Hong Kong retention deadline is configured.",
+    "numberFormats": {
+      "constraints": [],
+      "formats": [
+        {
+          "typeId": "quote",
+          "pattern": "QUOTE-{year}-{number:4}",
+          "constrainedBy": [],
+          "unconstrained": "No Hong Kong-specific format constraint has been verified for this document type.",
+          "rationale": "Uses the standard Invoicerr prefix, issue year, and sequence.",
+          "reset": "never",
+          "resetProvenance": {
+            "kind": "unverified",
+            "resolutionNote": "Uses one continuous sequence. Verify any numbering requirements for a regulated sector before configuring a reset."
+          }
+        },
+        {
+          "typeId": "invoice",
+          "pattern": "INVOICE-{year}-{number:4}",
+          "constrainedBy": [],
+          "unconstrained": "No Hong Kong-specific format constraint has been verified for this document type.",
+          "rationale": "Uses the standard Invoicerr prefix, issue year, and sequence.",
+          "reset": "never",
+          "resetProvenance": {
+            "kind": "unverified",
+            "resolutionNote": "Uses one continuous sequence. Verify any numbering requirements for a regulated sector before configuring a reset."
+          }
+        },
+        {
+          "typeId": "credit-note",
+          "pattern": "CN-{year}-{number:4}",
+          "constrainedBy": [],
+          "unconstrained": "No Hong Kong-specific format constraint has been verified for this document type.",
+          "rationale": "Uses the standard Invoicerr prefix, issue year, and sequence.",
+          "reset": "never",
+          "resetProvenance": {
+            "kind": "unverified",
+            "resolutionNote": "Uses one continuous sequence. Verify any numbering requirements for a regulated sector before configuring a reset."
+          }
+        },
+        {
+          "typeId": "purchase-order",
+          "pattern": "PURCHASE-ORDER-{year}-{number:4}",
+          "constrainedBy": [],
+          "unconstrained": "No Hong Kong-specific format constraint has been verified for this document type.",
+          "rationale": "Uses the standard Invoicerr prefix, issue year, and sequence.",
+          "reset": "never",
+          "resetProvenance": {
+            "kind": "unverified",
+            "resolutionNote": "Uses one continuous sequence. Verify any numbering requirements for a regulated sector before configuring a reset."
+          }
+        },
+        {
+          "typeId": "goods-receipt",
+          "pattern": "GOODS-RECEIPT-{year}-{number:4}",
+          "constrainedBy": [],
+          "unconstrained": "No Hong Kong-specific format constraint has been verified for this document type.",
+          "rationale": "Uses the standard Invoicerr prefix, issue year, and sequence.",
+          "reset": "never",
+          "resetProvenance": {
+            "kind": "unverified",
+            "resolutionNote": "Uses one continuous sequence. Verify any numbering requirements for a regulated sector before configuring a reset."
+          }
+        }
+      ],
+      "runningSeries": {
+        "summary": "Keep an existing series when its pattern can still be rendered.",
+        "provenance": {
+          "kind": "unverified",
+          "resolutionNote": "This preserves document references across the change to Hong Kong defaults. Verify any sector-specific numbering rules before applying a legal constraint."
+        },
+        "onViolation": "If an existing pattern cannot be rendered, use the country pattern from the next counter value."
+      }
+    }
+  },
+  "identifiers": {
+    "countryCode": "HK",
+    "schemes": [
+      {
+        "scheme": "BRN",
+        "appliesTo": "COMPANY",
+        "label": "Business Registration Number (BRN)",
+        "required": false,
+        "provenance": {
+          "kind": "legal",
+          "sourceText": "the first 8 digits of the Business Registration Certificate number",
+          "sourceCheckedAt": "2026-12-05"
+        },
+        "notes": "The Companies Registry uses the BRN as its Unique Business Identifier. This is an optional company identifier in Invoicerr. See https://www.cr.gov.hk/en/faq/non-hk-company/registered.htm."
+      }
+    ]
+  },
+  "taxSystem": {
+    "countryCode": "HK",
+    "kind": "NONE",
+    "provenance": {
+      "kind": "legal",
+      "sourceText": "There is no sales tax or VAT",
+      "sourceCheckedAt": "2026-12-05"
+    },
+    "notes": "InvestHK, Tax Basics: https://www.investhk.gov.hk/en/setting-hong-kong/tax-basics/. This profile describes general transaction taxes."
+  }
+}

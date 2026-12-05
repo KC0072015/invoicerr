@@ -2,7 +2,7 @@ import { logger } from '@/logger/logger.service';
 
 import {
   DEFAULT_RENDER_LANGUAGE,
-  isSupportedRenderLanguage,
+  normalizeRenderLanguage,
   RenderLanguage,
   SUPPORTED_RENDER_LANGUAGES,
 } from './supported-languages';
@@ -50,8 +50,8 @@ let cached: RenderLanguage | undefined | typeof UNREAD = UNREAD;
 export function resolveDefaultLocale(): RenderLanguage | undefined {
   if (cached !== UNREAD) return cached;
 
-  const raw = process.env.DEFAULT_LOCALE?.trim().toLowerCase();
-  cached = raw && isSupportedRenderLanguage(raw) ? raw : undefined;
+  const raw = process.env.DEFAULT_LOCALE?.trim();
+  cached = normalizeRenderLanguage(raw);
 
   if (raw && cached === undefined) {
     // `companyId: null`: this is an instance-level fact, not one tied to whichever company happens

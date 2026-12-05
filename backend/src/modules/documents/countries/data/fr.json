@@ -1544,7 +1544,8 @@
           "it": "{legalForm} con capitale sociale di {shareCapital}",
           "pl": "{legalForm}, kapitał zakładowy {shareCapital}",
           "de": "{legalForm} mit einem Kapital von {shareCapital}",
-          "pt": "{legalForm} com capital social de {shareCapital}"
+          "pt": "{legalForm} com capital social de {shareCapital}",
+          "zh-Hant": "{legalForm}，股本：{shareCapital}"
         },
         "provenance": {
           "kind": "legal",
@@ -1564,7 +1565,8 @@
           "it": "{legalForm}",
           "pl": "{legalForm}",
           "de": "{legalForm}",
-          "pt": "{legalForm}"
+          "pt": "{legalForm}",
+          "zh-Hant": "{legalForm}"
         },
         "provenance": {
           "kind": "legal",
@@ -1584,7 +1586,8 @@
           "it": "{legalForm}",
           "pl": "{legalForm}",
           "de": "{legalForm}",
-          "pt": "{legalForm}"
+          "pt": "{legalForm}",
+          "zh-Hant": "{legalForm}"
         },
         "provenance": {
           "kind": "legal",
@@ -1604,7 +1607,8 @@
           "it": "RCS {registerCity}",
           "pl": "RCS {registerCity}",
           "de": "RCS {registerCity}",
-          "pt": "RCS {registerCity}"
+          "pt": "RCS {registerCity}",
+          "zh-Hant": "商業及公司登記冊（RCS）：{registerCity}"
         },
         "provenance": {
           "kind": "legal",
@@ -1624,7 +1628,8 @@
           "it": "RCS {registerCity}",
           "pl": "RCS {registerCity}",
           "de": "RCS {registerCity}",
-          "pt": "RCS {registerCity}"
+          "pt": "RCS {registerCity}",
+          "zh-Hant": "商業及公司登記冊（RCS）：{registerCity}"
         },
         "provenance": {
           "kind": "legal",
