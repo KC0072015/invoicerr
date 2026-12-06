@@ -610,7 +610,7 @@
         "discountRate": {
           "label": "折扣 (%)",
           "placeholder": "輸入優惠率",
-          "description": "Applied before VAT is calculated.",
+          "description": "折扣適用於課稅前金額。",
           "errors": {
             "required": "請輸入優惠率",
             "min": "優惠率不能為負數",
@@ -753,180 +753,180 @@
   },
   "invoices": {
     "search": {
-      "placeholder": "Search invoices..."
+      "placeholder": "搜尋發票…"
     },
     "actions": {
-      "addNew": "Add New Invoice"
+      "addNew": "新增發票"
     },
     "filters": {
-      "all": "All",
-      "oneTime": "One-time",
-      "recurring": "Recurring",
+      "all": "全部",
+      "oneTime": "一次性",
+      "recurring": "定期",
       "kinds": {
-        "invoice": "Invoices",
-        "credit_note": "Credit notes",
-        "debit_note": "Debit notes",
-        "corrective_invoice": "Corrective invoices",
-        "proforma": "Pro forma",
-        "deposit": "Deposits",
-        "final": "Final invoices"
+        "invoice": "發票",
+        "credit_note": "貸項通知單",
+        "debit_note": "借項通知單",
+        "corrective_invoice": "更正發票",
+        "proforma": "形式發票",
+        "deposit": "訂金",
+        "final": "尾款發票"
       }
     },
     "progression": {
-      "title": "Progression",
-      "emptyState": "No invoices to display in progression.",
+      "title": "處理進度",
+      "emptyState": "目前沒有可顯示處理進度的發票。",
       "steps": {
-        "draft": "Draft",
-        "issued": "Issued",
-        "pendingClearance": "Pending clearance",
-        "cleared": "Cleared",
-        "delivered": "Delivered",
-        "sent": "Sent",
-        "paid": "Paid",
-        "archived": "Archived",
-        "partiallyPaid": "Partially paid",
-        "cancelled": "Cancelled",
-        "corrected": "Corrected"
+        "draft": "草稿",
+        "issued": "已發出",
+        "pendingClearance": "待稅務機關核准",
+        "cleared": "已核准",
+        "delivered": "已送達",
+        "sent": "已傳送",
+        "paid": "已付款",
+        "archived": "已封存",
+        "partiallyPaid": "已部分付款",
+        "cancelled": "已取消",
+        "corrected": "已更正"
       },
-      "percentPaid": "{{percent}}% paid",
-      "stepLabel": "Step {{current}} / {{total}}",
-      "noNumberYet": "No number yet",
+      "percentPaid": "已支付 {{percent}}%",
+      "stepLabel": "第 {{current}} 步，共 {{total}} 步",
+      "noNumberYet": "尚未編號",
       "actions": {
-        "issue": "Issue",
-        "send": "Send",
-        "resend": "Resend",
-        "paymentReceived": "Payment received",
-        "archive": "Archive"
+        "issue": "發出",
+        "send": "傳送",
+        "resend": "重新傳送",
+        "paymentReceived": "已收款",
+        "archive": "封存"
       },
       "confirmations": {
         "send": {
-          "title": "Send invoice",
-          "description": "Are you sure you want to send invoice {{number}} to {{client}}?"
+          "title": "傳送發票",
+          "description": "確定要將發票 {{number}} 傳送給 {{client}}？"
         },
         "resend": {
-          "title": "Resend invoice",
-          "description": "Are you sure you want to resend invoice {{number}} to {{client}}?"
+          "title": "重新傳送發票",
+          "description": "確定要將發票 {{number}} 重新傳送給 {{client}}？"
         },
         "paymentReceived": {
-          "title": "Payment received",
-          "description": "Are you sure you received payment for invoice {{number}}?"
+          "title": "已收款",
+          "description": "確定已收到發票 {{number}} 的款項？"
         },
         "archive": {
-          "title": "Archive invoice",
-          "description": "Are you sure you want to archive invoice {{number}}? This action is irreversible, you won't be able to undo it."
+          "title": "封存發票",
+          "description": "確定要封存發票 {{number}}？此操作無法復原。"
         },
-        "confirm": "Confirm",
-        "cancel": "Cancel"
+        "confirm": "確認",
+        "cancel": "取消"
       },
-      "noAction": "No action"
+      "noAction": "沒有可用操作"
     },
     "views": {
-      "list": "List",
-      "table": "Table"
+      "list": "清單",
+      "table": "表格"
     },
     "table": {
       "columns": {
-        "number": "Number",
-        "client": "Client",
-        "status": "Status",
-        "totalTTC": "Total (incl. tax)",
-        "createdAt": "Created on",
-        "dueDate": "Due date"
+        "number": "編號",
+        "client": "客戶",
+        "status": "狀態",
+        "totalTTC": "總額（連稅）",
+        "createdAt": "建立日期",
+        "dueDate": "付款到期日"
       },
       "filters": {
-        "client": "Client",
-        "clientPlaceholder": "All clients",
-        "clientNoResults": "No client found",
-        "year": "Year",
-        "month": "Month",
-        "allYears": "All years",
-        "allMonths": "All months"
+        "client": "客戶",
+        "clientPlaceholder": "所有客戶",
+        "clientNoResults": "找不到客戶",
+        "year": "年份",
+        "month": "月份",
+        "allYears": "所有年份",
+        "allMonths": "所有月份"
       },
       "actions": {
-        "export": "Export"
+        "export": "匯出"
       },
-      "emptyState": "No invoices match these filters."
+      "emptyState": "沒有符合篩選條件的發票。"
     },
     "statusFilters": {
-      "draft": "Draft",
-      "issued": "Issued",
-      "sent": "Sent",
-      "paid": "Paid",
-      "archived": "Archived",
-      "cancelled": "Cancelled",
-      "corrected": "Corrected",
-      "all": "All",
-      "rejected": "Failed"
+      "draft": "草稿",
+      "issued": "已發出",
+      "sent": "已傳送",
+      "paid": "已付款",
+      "archived": "已封存",
+      "cancelled": "已取消",
+      "corrected": "已更正",
+      "all": "全部",
+      "rejected": "失敗"
     },
     "emptyState": {
-      "noInvoices": "No invoices yet",
-      "noResults": "No invoices found",
-      "startAdding": "Get started by creating your first invoice.",
-      "tryDifferentSearch": "Try adjusting your search terms."
+      "noInvoices": "尚未有發票",
+      "noResults": "找不到發票",
+      "startAdding": "建立第一張發票以開始使用。",
+      "tryDifferentSearch": "請嘗試更改搜尋字詞。"
     },
     "list": {
       "status": {
-        "draft": "Draft",
-        "issued": "Issued",
-        "sent": "Sent",
-        "unpaid": "Unpaid",
-        "overdue": "Overdue",
-        "paid": "Paid",
-        "upcoming": "Upcoming",
-        "archived": "Archived",
-        "cancelled": "Cancelled",
-        "corrected": "Corrected",
-        "pending_clearance": "Pending Clearance",
-        "cleared": "Cleared",
-        "rejected": "Rejected",
-        "refused": "Refused by buyer",
-        "transmission_failed": "Not transmitted"
+        "draft": "草稿",
+        "issued": "已發出",
+        "sent": "已傳送",
+        "unpaid": "未付款",
+        "overdue": "已逾期",
+        "paid": "已付款",
+        "upcoming": "即將到期",
+        "archived": "已封存",
+        "cancelled": "已取消",
+        "corrected": "已更正",
+        "pending_clearance": "待稅務機關核准",
+        "cleared": "已核准",
+        "rejected": "已被拒絕",
+        "refused": "買方已拒絕",
+        "transmission_failed": "未傳送"
       },
       "item": {
-        "title": "Invoice {{number}} {{title}}",
-        "upcomingTitle": "Next invoice - {{client}}",
-        "client": "Client",
-        "issued": "Issued",
-        "due": "Due",
-        "nextInvoiceDate": "Next invoice on",
-        "payment": "Payment",
-        "totalHT": "Total (excl. VAT)",
-        "totalTTC": "Total (incl. VAT)"
+        "title": "發票 {{number}} {{title}}",
+        "upcomingTitle": "下一張發票 — {{client}}",
+        "client": "客戶",
+        "issued": "已發出",
+        "due": "到期日",
+        "nextInvoiceDate": "下次發票日期",
+        "payment": "付款",
+        "totalHT": "總額（未連增值稅）",
+        "totalTTC": "總額（連增值稅）"
       },
       "tooltips": {
-        "exportPdf": "Export PDF",
-        "downloadPdf": "Download PDF",
-        "edit": "Edit invoice",
-        "delete": "Delete invoice",
-        "issue": "Issue invoice",
-        "creditNote": "Issue credit note",
-        "cancel": "Cancel invoice",
-        "sendByEmail": "Send invoice by email"
+        "exportPdf": "匯出 PDF",
+        "downloadPdf": "下載 PDF",
+        "edit": "編輯發票",
+        "delete": "刪除發票",
+        "issue": "發出發票",
+        "creditNote": "發出貸項通知單",
+        "cancel": "取消發票",
+        "sendByEmail": "以電郵傳送發票"
       },
       "actions": {
-        "addNew": "Add New Invoice",
-        "downloadPdf": "Download PDF",
-        "downloadXml": "Download XML"
+        "addNew": "新增發票",
+        "downloadPdf": "下載 PDF",
+        "downloadXml": "下載 XML"
       },
       "messages": {
-        "markAsPaidSuccess": "Invoice marked as paid successfully",
-        "markAsPaidError": "Failed to mark invoice as paid",
-        "sendByEmailSuccess": "Invoice has been sent to customer",
-        "archiveSuccess": "Invoice archived successfully",
-        "archiveError": "Failed to archive invoice",
-        "issueSuccess": "Invoice issued successfully",
-        "issueError": "Failed to issue invoice",
-        "correctSuccess": "Credit note issued",
-        "correctError": "Failed to issue credit note",
-        "cancelSuccess": "Invoice cancelled",
-        "cancelError": "Failed to cancel invoice",
-        "sendByEmailError": "Failed to send the invoice by email",
-        "sendSubmitted": "Submitted for transmission — the status will update when the platform answers."
+        "markAsPaidSuccess": "已將發票標示為已付款",
+        "markAsPaidError": "無法將發票標示為已付款",
+        "sendByEmailSuccess": "已將發票傳送給客戶",
+        "archiveSuccess": "已封存發票",
+        "archiveError": "無法封存發票",
+        "issueSuccess": "已發出發票",
+        "issueError": "無法發出發票",
+        "correctSuccess": "已發出貸項通知單",
+        "correctError": "無法發出貸項通知單",
+        "cancelSuccess": "已取消發票",
+        "cancelError": "無法取消發票",
+        "sendByEmailError": "無法以電郵傳送發票",
+        "sendSubmitted": "已提交傳送，平台回覆後會更新狀態。"
       },
-      "title": "All Invoices",
-      "description": "Manage and view all your invoices in one place.",
+      "title": "所有發票",
+      "description": "集中管理及查看所有發票。",
       "downloadFormats": {
-        "pdf": "Standard PDF",
+        "pdf": "標準 PDF",
         "facturx": "Factur-X",
         "zugferd": "ZUGFeRD",
         "xrechnung": "XRechnung",
@@ -936,365 +936,365 @@
     },
     "upsert": {
       "title": {
-        "create": "Create New Invoice",
-        "edit": "Edit Invoice"
+        "create": "建立新發票",
+        "edit": "編輯發票"
       },
       "tabs": {
-        "invoice": "Invoice",
-        "recurring": "Recurring Invoice",
-        "proforma": "Proforma",
-        "final": "Final Invoice"
+        "invoice": "發票",
+        "recurring": "定期發票",
+        "proforma": "形式發票",
+        "final": "尾款發票"
       },
       "form": {
         "quote": {
-          "label": "From Quote",
-          "placeholder": "Select a quote",
+          "label": "來源報價單",
+          "placeholder": "選擇報價單",
           "errors": {
-            "required": "Please select a quote"
+            "required": "請選擇報價單"
           }
         },
         "client": {
-          "label": "Client",
-          "placeholder": "Select a client",
+          "label": "客戶",
+          "placeholder": "選擇客戶",
           "errors": {
-            "required": "Please select a client"
+            "required": "請選擇客戶"
           },
-          "noOptions": "No clients available. Please create a client first."
+          "noOptions": "尚未有客戶，請先新增客戶。"
         },
         "currency": {
-          "label": "Currency"
+          "label": "貨幣"
         },
         "discountRate": {
-          "label": "Discount (%)",
-          "placeholder": "Enter discount percentage",
-          "description": "Applied before VAT is calculated.",
+          "label": "折扣（%）",
+          "placeholder": "輸入折扣百分比",
+          "description": "在計算增值稅前套用。",
           "errors": {
-            "required": "Discount rate is required",
-            "min": "Discount cannot be negative",
-            "max": "Discount cannot exceed 100%"
+            "required": "請輸入折扣率",
+            "min": "折扣不能為負數",
+            "max": "折扣不能超過 100%"
           }
         },
         "dueDate": {
-          "label": "Due Date",
-          "placeholder": "Select due date"
+          "label": "付款到期日",
+          "placeholder": "選擇付款到期日"
         },
         "items": {
-          "label": "Invoice Items",
-          "addItem": "Add Item",
+          "label": "發票項目",
+          "addItem": "新增項目",
           "name": {
-            "placeholder": "Item name",
+            "placeholder": "項目名稱",
             "errors": {
-              "required": "Name is required"
+              "required": "請輸入名稱"
             }
           },
           "description": {
-            "placeholder": "Item description",
-            "hint": "Tip: use **bold** and *italic* for emphasis.",
+            "placeholder": "項目說明",
+            "hint": "提示：可使用 **粗體** 及 *斜體* 標示重點。",
             "errors": {
-              "required": "Description is required"
+              "required": "請輸入說明"
             }
           },
           "quantity": {
-            "placeholder": "Qty",
-            "unit": "pcs",
+            "placeholder": "數量",
+            "unit": "件",
             "errors": {
-              "required": "Quantity is required",
-              "min": "Quantity must be at least 1",
-              "invalid": "Invalid quantity"
+              "required": "請輸入數量",
+              "min": "數量必須至少為 1",
+              "invalid": "數量無效"
             }
           },
           "unitPrice": {
-            "placeholder": "Unit price",
+            "placeholder": "單價",
             "errors": {
-              "required": "Unit price is required",
-              "min": "Unit price must be positive",
-              "invalid": "Invalid unit price"
+              "required": "請輸入單價",
+              "min": "單價必須大於 0",
+              "invalid": "單價無效"
             }
           },
           "vatRate": {
-            "placeholder": "VAT %",
+            "placeholder": "增值稅率（%）",
             "errors": {
-              "required": "VAT rate is required",
-              "min": "VAT rate must be positive"
+              "required": "請輸入增值稅率",
+              "min": "增值稅率必須大於 0"
             }
           },
           "type": {
-            "label": "Type",
-            "hour": "Hour",
-            "day": "Day",
-            "deposit": "Deposit/Down payment",
-            "service": "Service",
-            "product": "Product"
+            "label": "類型",
+            "hour": "小時",
+            "day": "日",
+            "deposit": "訂金／首期付款",
+            "service": "服務",
+            "product": "商品"
           },
           "vatCategory": {
-            "label": "VAT category",
-            "auto": "Decide automatically",
-            "exempt": "Exempt (E)",
-            "zeroRated": "Zero-rated (Z)",
-            "outOfScope": "Outside the scope of VAT (O)",
-            "hint": "A 0% rate does not say which of these it is. Leave it automatic unless you know."
+            "label": "增值稅類別",
+            "auto": "自動判斷",
+            "exempt": "豁免（E）",
+            "zeroRated": "零稅率（Z）",
+            "outOfScope": "增值稅徵收範圍以外（O）",
+            "hint": "0% 稅率無法區分上述類別。如不確定，請保留自動判斷。"
           },
           "vatExemptionReason": {
-            "label": "Reason",
-            "placeholder": "e.g. Exempt under Article 261-4-4 of the CGI",
-            "hint": "Required for exempt and out-of-scope lines. The legal basis, or its VATEX code."
+            "label": "原因",
+            "placeholder": "例如：根據法國《稅法總則》（CGI）第 261-4-4 條獲豁免",
+            "hint": "豁免及徵收範圍以外的項目必須填寫法律依據或相應的 VATEX 代碼。"
           }
         },
         "notes": {
-          "label": "Notes",
-          "placeholder": "Additional notes or terms"
+          "label": "備註",
+          "placeholder": "其他備註或條款"
         },
         "paymentMethod": {
-          "label": "Payment Method",
-          "placeholder": "Select payment method",
-          "description": "Preferred payment method for this quote (e.g., Bank Transfer, Check, etc.)"
+          "label": "付款方式",
+          "placeholder": "選擇付款方式",
+          "description": "此報價單的首選付款方式（例如銀行轉帳、支票等）"
         },
         "deposits": {
-          "label": "Linked Deposits",
-          "description": "Select deposit invoices to deduct from this final invoice.",
-          "selected": "{{count}} deposit(s) selected — total: {{total}}",
-          "none": "No unlinked deposit invoices found for this client."
+          "label": "已連結的訂金",
+          "description": "選擇要從此尾款發票扣除的訂金發票。",
+          "selected": "已選擇 {{count}} 張訂金發票，合共 {{total}}",
+          "none": "找不到此客戶尚未連結的訂金發票。"
         },
         "paymentDetails": {
-          "label": "Payment Details",
-          "placeholder": "Enter payment details",
-          "description": "Additional information for payment (e.g., IBAN, instructions, etc.)"
+          "label": "付款資料",
+          "placeholder": "輸入付款資料",
+          "description": "其他付款資料（例如 IBAN、付款指示等）"
         }
       },
       "actions": {
-        "cancel": "Cancel",
-        "create": "Create Invoice",
-        "save": "Save Changes",
-        "createProforma": "Create Proforma",
-        "createFinal": "Create Final Invoice"
+        "cancel": "取消",
+        "create": "建立發票",
+        "save": "儲存更改",
+        "createProforma": "建立形式發票",
+        "createFinal": "建立尾款發票"
       },
       "messages": {
-        "finalError": "Failed to create final invoice",
-        "proformaError": "Failed to create proforma invoice",
-        "saveError": "Failed to save invoice"
+        "finalError": "無法建立尾款發票",
+        "proformaError": "無法建立形式發票",
+        "saveError": "無法儲存發票"
       }
     },
     "view": {
-      "title": "Invoice {{number}}",
-      "description": "View all details of this invoice.",
+      "title": "發票 {{number}}",
+      "description": "查看此發票的所有詳情。",
       "status": {
-        "draft": "Draft",
-        "issued": "Issued",
-        "sent": "Sent",
-        "unpaid": "Unpaid",
-        "overdue": "Overdue",
-        "paid": "Paid",
-        "archived": "Archived",
-        "cancelled": "Cancelled",
-        "corrected": "Corrected",
-        "pending_clearance": "Pending Clearance",
-        "cleared": "Cleared",
-        "rejected": "Rejected by the authority",
-        "refused": "Refused by the buyer",
-        "transmission_failed": "Not transmitted"
+        "draft": "草稿",
+        "issued": "已發出",
+        "sent": "已傳送",
+        "unpaid": "未付款",
+        "overdue": "已逾期",
+        "paid": "已付款",
+        "archived": "已封存",
+        "cancelled": "已取消",
+        "corrected": "已更正",
+        "pending_clearance": "待稅務機關核准",
+        "cleared": "已核准",
+        "rejected": "稅務機關已拒絕",
+        "refused": "買方已拒絕",
+        "transmission_failed": "未傳送"
       },
       "fields": {
-        "number": "Invoice Number",
-        "title": "Title",
-        "status": "Status",
-        "createdAt": "Created",
-        "dueDate": "Due Date",
-        "paidAt": "Paid At",
-        "updatedAt": "Updated",
-        "client": "Client",
-        "paymentMethod": "Payment Method",
-        "discountRate": "Discount Rate",
-        "discountAmount": "Discount Amount",
-        "totalHT": "Total (excl. VAT)",
-        "totalVAT": "VAT Amount",
-        "totalTTC": "Total (incl. VAT)",
-        "notes": "Notes",
-        "complianceStatus": "Compliance Status",
-        "correctsInvoice": "Corrects Invoice",
-        "corrections": "Corrections",
-        "linkedDeposits": "Linked Deposit Invoices",
-        "totalDeposited": "Total Deposited"
+        "number": "發票編號",
+        "title": "標題",
+        "status": "狀態",
+        "createdAt": "建立時間",
+        "dueDate": "付款到期日",
+        "paidAt": "付款時間",
+        "updatedAt": "更新時間",
+        "client": "客戶",
+        "paymentMethod": "付款方式",
+        "discountRate": "折扣率",
+        "discountAmount": "折扣金額",
+        "totalHT": "總額（未連增值稅）",
+        "totalVAT": "增值稅金額",
+        "totalTTC": "總額（連增值稅）",
+        "notes": "備註",
+        "complianceStatus": "合規狀態",
+        "correctsInvoice": "所更正的發票",
+        "corrections": "更正記錄",
+        "linkedDeposits": "已連結的訂金發票",
+        "totalDeposited": "已付訂金總額"
       },
       "messages": {
-        "cancellationNotAllowed": "Cancellation not allowed"
+        "cancellationNotAllowed": "不允許取消"
       },
       "actions": {
-        "edit": "Edit Draft",
-        "creditNote": "Credit Note",
-        "debitNote": "Debit note",
-        "correctiveInvoice": "Corrective Invoice",
-        "cancel": "Cancel",
-        "cancelAndReplace": "Cancel & Replace",
-        "send": "Send",
-        "convertToInvoice": "Convert to Invoice",
-        "convertToInvoiceSuccess": "Proforma converted to invoice",
-        "deposit": "Issue Deposit Invoice",
-        "correctSuccess": "Correction issued",
-        "correctError": "Failed to issue correction",
-        "cancelSuccess": "Invoice cancelled",
-        "cancelError": "Failed to cancel invoice",
-        "cancelAndReplaceSuccess": "Invoice cancelled and replaced",
-        "cancelAndReplaceError": "Failed to cancel and replace",
-        "sendSuccess": "Invoice sent",
-        "sendError": "Failed to send invoice",
-        "sendByEmail": "Send by email",
-        "submitClearance": "Submit for clearance",
-        "sendViaPeppol": "Send via Peppol",
-        "sendToPortal": "Send to portal",
-        "print": "Print",
-        "awaitingClearance": "Awaiting clearance from the authority",
-        "awaitingBuyerResponse": "Awaiting buyer response",
-        "awaitingDelivery": "Awaiting delivery confirmation",
-        "refreshStatus": "Refresh status",
-        "refreshStatusError": "Failed to refresh status",
-        "refreshStatusSuccess": "Status refreshed",
-        "retryTransmission": "Retry",
-        "retryTransmissionError": "Failed to retry",
-        "retryTransmissionSuccess": "Retry submitted",
-        "sendSubmitted": "Submitted for transmission — the status will update when the platform answers.",
-        "correctionAfterSend": "This document is frozen and has not been sent yet (status: {{status}}). Send it, and the correcting documents your country allows will appear here."
+        "edit": "編輯草稿",
+        "creditNote": "貸項通知單",
+        "debitNote": "借項通知單",
+        "correctiveInvoice": "更正發票",
+        "cancel": "取消",
+        "cancelAndReplace": "取消並重新開單",
+        "send": "傳送",
+        "convertToInvoice": "轉為發票",
+        "convertToInvoiceSuccess": "已將形式發票轉為發票",
+        "deposit": "發出訂金發票",
+        "correctSuccess": "已發出更正文件",
+        "correctError": "無法發出更正文件",
+        "cancelSuccess": "已取消發票",
+        "cancelError": "無法取消發票",
+        "cancelAndReplaceSuccess": "已取消發票並重新開單",
+        "cancelAndReplaceError": "無法取消並重新開單",
+        "sendSuccess": "已傳送發票",
+        "sendError": "無法傳送發票",
+        "sendByEmail": "以電郵傳送",
+        "submitClearance": "提交稅務機關核准",
+        "sendViaPeppol": "透過 Peppol 傳送",
+        "sendToPortal": "傳送至平台",
+        "print": "列印",
+        "awaitingClearance": "等候稅務機關核准",
+        "awaitingBuyerResponse": "等候買方回覆",
+        "awaitingDelivery": "等候送達確認",
+        "refreshStatus": "更新狀態",
+        "refreshStatusError": "無法更新狀態",
+        "refreshStatusSuccess": "已更新狀態",
+        "retryTransmission": "重試",
+        "retryTransmissionError": "無法重試",
+        "retryTransmissionSuccess": "已提交重試",
+        "sendSubmitted": "已提交傳送，平台回覆後會更新狀態。",
+        "correctionAfterSend": "此文件已鎖定，尚未傳送（狀態：{{status}}）。傳送後，此處會顯示所在國家或地區允許使用的更正文件。"
       },
       "rejected": {
-        "title": "Rejected by the authority",
-        "body": "This invoice was not accepted. It has not been legally issued.",
-        "reason": "Reason given"
+        "title": "稅務機關已拒絕",
+        "body": "此發票未獲接納，尚未正式生效。",
+        "reason": "所提供的原因"
       },
       "refused": {
-        "title": "Refused by the buyer",
-        "body": "The buyer declined this invoice. Issue a corrective invoice to resolve it.",
-        "reason": "Reason given"
+        "title": "買方已拒絕",
+        "body": "買方已拒絕此發票，請發出更正發票處理。",
+        "reason": "所提供的原因"
       },
       "transmissionFailed": {
-        "title": "Not transmitted",
-        "body": "This invoice never reached the authority. It has not been legally issued. Retry transmission once the channel is configured.",
-        "reason": "Reason given"
+        "title": "未傳送",
+        "body": "此發票未能送達稅務機關，尚未正式生效。請設定傳送渠道後重試。",
+        "reason": "所提供的原因"
       },
       "compliance": {
         "cancellation": {
-          "title": "Cancelling this invoice",
-          "notAllowedByCountry": "Cancellation is not available in this country — issue a credit note instead.",
-          "window": "There is a time limit.",
-          "windowHours": "It can only be cancelled within {{hours}} hours of being issued.",
-          "windowUntil": "It can only be cancelled until {{deadline}}.",
-          "windowExpired": "The cancellation window closed on {{deadline}}.",
-          "authorityAck": "It is not final until the tax authority acknowledges it.",
-          "buyerConsent": "The buyer has to agree before it takes effect."
+          "title": "取消此發票",
+          "notAllowedByCountry": "此國家或地區不允許取消發票，請發出貸項通知單。",
+          "window": "設有取消期限。",
+          "windowHours": "只可在發出後 {{hours}} 小時內取消。",
+          "windowUntil": "只可在 {{deadline}} 前取消。",
+          "windowExpired": "取消期限已於 {{deadline}} 屆滿。",
+          "authorityAck": "須經稅務機關確認後才正式生效。",
+          "buyerConsent": "須經買方同意後才生效。"
         },
         "archival": {
-          "title": "Retention",
-          "retention": "This document must be kept for {{years}} years.",
-          "residency": "It must be stored in {{country}}.",
+          "title": "保存期限",
+          "retention": "此文件必須保存 {{years}} 年。",
+          "residency": "必須存放於 {{country}}。",
           "integrity": {
-            "HASH_CHAIN": "It is chained to the previous document, so it cannot be altered afterwards.",
-            "SIGNED": "It is electronically signed, so any alteration is detectable."
+            "HASH_CHAIN": "此文件已與上一份文件連結成雜湊鏈，之後無法修改。",
+            "SIGNED": "此文件已加上電子簽署，任何修改均可被偵測。"
           }
         },
         "obligations": {
-          "title": "What this operation obliges you to",
+          "title": "此操作涉及的責任",
           "layer": {
-            "ISSUANCE": "Issuing",
-            "RECEPTION": "Receiving",
-            "ARCHIVAL": "Archiving"
+            "ISSUANCE": "發出",
+            "RECEPTION": "接收",
+            "ARCHIVAL": "封存"
           },
-          "deadline": "within {{value}}",
-          "notSourced": "no deadline established — not sourced",
-          "blocking": "(the invoice is not valid until this clears)",
+          "deadline": "{{value}} 內",
+          "notSourced": "尚未確立期限，未有資料來源",
+          "blocking": "（核准前發票尚未生效）",
           "unit": {
-            "HOURS": "{{count}} hours",
-            "HOURS_one": "{{count}} hour",
-            "DAYS": "{{count}} days",
-            "DAYS_one": "{{count}} day",
-            "YEARS": "{{count}} years",
-            "YEARS_one": "{{count}} year"
+            "HOURS": "{{count}} 小時",
+            "HOURS_one": "{{count}} 小時",
+            "DAYS": "{{count}} 天",
+            "DAYS_one": "{{count}} 天",
+            "YEARS": "{{count}} 年",
+            "YEARS_one": "{{count}} 年"
           }
         }
       }
     },
     "sendConfirmation": {
       "title": {
-        "EMAIL": "Send invoice by email",
-        "CLEARANCE": "Submit invoice for clearance",
-        "PORTAL": "Send invoice to the platform",
-        "PEPPOL": "Send invoice via Peppol",
-        "PRINT": "Print invoice"
+        "EMAIL": "以電郵傳送發票",
+        "CLEARANCE": "提交發票予稅務機關核准",
+        "PORTAL": "將發票傳送至平台",
+        "PEPPOL": "透過 Peppol 傳送發票",
+        "PRINT": "列印發票"
       },
       "description": {
-        "EMAIL": "This invoice will be sent to the client's email address.",
-        "CLEARANCE": "This invoice will be submitted to the tax authority. It is not valid until the authority clears it.",
-        "PORTAL": "This invoice will be sent to your accredited platform. No email is sent to the client.",
-        "PEPPOL": "This invoice will be delivered through the Peppol network.",
-        "PRINT": "This invoice will be prepared for printing."
+        "EMAIL": "此發票將傳送至客戶的電郵地址。",
+        "CLEARANCE": "此發票將提交予稅務機關，核准後才正式生效。",
+        "PORTAL": "此發票將傳送至你的認可平台，客戶不會收到電郵。",
+        "PEPPOL": "此發票將透過 Peppol 網絡送達。",
+        "PRINT": "此發票將準備作列印用途。"
       },
-      "emailLabel": "Recipient:",
-      "confirm": "Send",
-      "cancel": "Cancel"
+      "emailLabel": "收件人：",
+      "confirm": "傳送",
+      "cancel": "取消"
     },
     "paymentReceived": {
-      "title": "Payment received",
-      "description": "Enter the amount received for this invoice.",
-      "percentLabel": "{{percent}}% of the invoice will be paid",
+      "title": "已收款",
+      "description": "輸入此發票的實收金額。",
+      "percentLabel": "此筆收款將支付發票金額的 {{percent}}%",
       "fields": {
         "amount": {
-          "label": "Amount received",
-          "placeholder": "Enter the amount received",
+          "label": "實收金額",
+          "placeholder": "輸入實收金額",
           "errors": {
-            "required": "Amount must be greater than 0",
-            "tooHigh": "Amount cannot exceed the remaining balance"
+            "required": "金額必須大於 0",
+            "tooHigh": "金額不能超過未付餘額"
           }
         }
       },
       "actions": {
-        "confirm": "Confirm",
-        "cancel": "Cancel"
+        "confirm": "確認",
+        "cancel": "取消"
       }
     },
     "delete": {
-      "title": "Delete Invoice",
-      "description": "Are you sure you want to delete this invoice? This action cannot be undone.",
+      "title": "刪除發票",
+      "description": "確定要刪除此發票？此操作無法復原。",
       "actions": {
-        "cancel": "Cancel",
-        "delete": "Delete Invoice"
+        "cancel": "取消",
+        "delete": "刪除發票"
       },
       "messages": {
-        "error": "Failed to delete invoice"
+        "error": "無法刪除發票"
       }
     },
     "pdf": {
-      "title": "Invoice {{number}} - PDF"
+      "title": "發票 {{number}} — PDF"
     },
     "deposit": {
-      "title": "Issue Deposit Invoice",
-      "description": "Create a standalone deposit invoice (facture d'acompte).",
+      "title": "發出訂金發票",
+      "description": "建立獨立的訂金發票（facture d'acompte）。",
       "form": {
         "amount": {
-          "label": "Deposit Amount",
-          "placeholder": "Enter deposit amount",
+          "label": "訂金金額",
+          "placeholder": "輸入訂金金額",
           "errors": {
-            "required": "Amount is required",
-            "min": "Amount must be greater than 0"
+            "required": "請輸入金額",
+            "min": "金額必須大於 0"
           }
         },
         "notes": {
-          "placeholder": "Optional notes for the deposit invoice"
+          "placeholder": "訂金發票備註（選填）"
         }
       },
       "actions": {
-        "create": "Create Deposit Invoice"
+        "create": "建立訂金發票"
       },
       "messages": {
-        "success": "Deposit invoice created",
-        "error": "Failed to create deposit invoice"
+        "success": "已建立訂金發票",
+        "error": "無法建立訂金發票"
       }
     },
     "header": {
-      "subtitle": "Manage your invoices",
-      "count": "{{count}} invoices {{found}}",
-      "found": "found"
+      "subtitle": "管理發票",
+      "count": "{{found}} {{count}} 張發票",
+      "found": "找到"
     },
     "stats": {
-      "total": "Total Invoices",
-      "sent": "Sent",
-      "paid": "Paid"
+      "total": "發票總數",
+      "sent": "已傳送",
+      "paid": "已付款"
     }
   },
   "recurringInvoices": {
@@ -1661,6 +1661,361 @@
     "custom": {
       "receivedInvoiceUpload": {
         "ocrPending": "正在讀取文件…完成後會自動填入欄位。你可以先手動輸入。"
+      }
+    },
+    "descriptors": {
+      "invoice": {
+          "label": "發票",
+          "fields": {
+            "client": {
+              "label": "客戶"
+            },
+            "origin": {
+              "label": "來源文件",
+              "helpText": "本發票所根據的報價單或發票（如有）。"
+            },
+            "issueDate": {
+              "label": "日期"
+            },
+            "dueDate": {
+              "label": "付款到期日"
+            },
+            "currency": {
+              "label": "貨幣"
+            },
+            "notes": {
+              "label": "備註"
+            },
+            "clientReference": {
+              "label": "客戶參考編號／採購單編號",
+              "helpText": "買方為此文件指定的參考編號，例如採購單或檔案編號。"
+            },
+            "lines": {
+              "label": "項目明細",
+              "fields": {
+                "description": {
+                  "label": "項目名稱"
+                },
+                "quantity": {
+                  "label": "數量"
+                },
+                "unit": {
+                  "label": "單位",
+                  "suggestedValues": {
+                    "H87": "件",
+                    "C62": "單位",
+                    "HUR": "小時",
+                    "DAY": "日",
+                    "WEE": "週",
+                    "MON": "月",
+                    "ANN": "年",
+                    "KGM": "公斤",
+                    "GRM": "克",
+                    "TNE": "公噸",
+                    "LTR": "公升",
+                    "MTR": "米",
+                    "KMT": "公里",
+                    "SET": "套",
+                    "BX": "盒"
+                  },
+                  "helpText": "數量的計量單位。請選擇單位或自行輸入。"
+                },
+                "unitPrice": {
+                  "label": "單價"
+                },
+                "vatRate": {
+                  "label": "增值稅率",
+                  "helpText": "適用於此項目明細的增值稅率。"
+                },
+                "discountPercent": {
+                  "label": "折扣 %",
+                  "helpText": "增值稅前套用於此項目明細的折扣百分比。"
+                },
+                "date": {
+                  "label": "工作日期",
+                  "helpText": "此項目明細的工作日期（如與文件日期不同）。"
+                },
+                "articleId": {
+                  "label": "商品／服務"
+                }
+              }
+            },
+            "correctsInvoiceId": {
+              "helpText": "本發票所更正的原發票（如有）。一般發票請留空。",
+              "label": "更正原發票"
+            }
+          },
+          "actions": {
+            "save-draft": {
+              "label": "儲存草稿"
+            },
+            "send": {
+              "label": "傳送"
+            },
+            "cancel": {
+              "label": "取消"
+            },
+            "record-payment": {
+              "label": "記錄收款",
+              "params": {
+                "amount": {
+                  "label": "金額"
+                },
+                "currency": {
+                  "label": "貨幣"
+                },
+                "paidAt": {
+                  "label": "付款日期"
+                },
+                "method": {
+                  "label": "付款方式",
+                  "options": {
+                    "bank_transfer": "銀行轉帳",
+                    "card": "信用卡",
+                    "cash": "現金",
+                    "other": "其他"
+                  }
+                },
+                "note": {
+                  "label": "備註"
+                }
+              }
+            },
+            "download-xml": {
+              "label": "下載標準化 XML",
+              "params": {
+                "syntax": {
+                  "label": "格式",
+                  "options": {
+                    "cii": "CII（UN/CEFACT 跨行業發票）",
+                    "ubl": "UBL 2.1",
+                    "facturx": "Factur-X（內嵌 CII 的 PDF/A-3）",
+                    "fa3": "FA(3) — 波蘭 KSeF 國家規格",
+                    "fatturapa": "FatturaPA — 意大利 SdI 國家規格",
+                    "peppol-bis": "Peppol BIS Billing 3.0",
+                    "xrechnung": "XRechnung 3.0（德國 KoSIT）"
+                  }
+                }
+              }
+            },
+            "export-accounting": {
+              "label": "匯出至會計系統"
+            },
+            "share-link": {
+              "label": "分享連結"
+            },
+            "delete": {
+              "label": "刪除"
+            },
+            "duplicate": {
+              "label": "複製",
+              "params": {
+                "occurrenceDate": {
+                  "helpText": "由排程週期設定，在複製文件時重新計算日期。一般手動複製請留空。",
+                  "label": "發生日期"
+                }
+              }
+            },
+            "validate": {
+              "label": "驗證"
+            }
+          },
+          "statuses": {
+            "draft": "草稿",
+            "sending": "傳送中",
+            "sent": "已傳送",
+            "send_failed": "傳送失敗",
+            "cancelled": "已取消",
+            "imported": "已匯入",
+            "validated": "已驗證"
+          },
+          "widgets": {
+            "invoice:pending": {
+              "label": "待處理發票"
+            },
+            "invoice:issued-per-month": {
+              "label": "已發出發票"
+            },
+            "invoice:pending-total:consolidated": {
+              "label": "待處理發票總額（合併及換算後）"
+            },
+            "invoice:all": {
+              "label": "所有發票"
+            },
+            "invoice:count": {
+              "label": "發票總數"
+            }
+          }
+        },
+      "quote": {
+        "label": "報價單",
+        "fields": {
+          "client": {
+            "label": "客戶"
+          },
+          "issueDate": {
+            "label": "日期"
+          },
+          "dueDate": {
+            "label": "到期日"
+          },
+          "currency": {
+            "label": "貨幣"
+          },
+          "notes": {
+            "label": "備註"
+          },
+          "clientReference": {
+            "label": "客戶參考編號 / 採購單編號",
+            "helpText": "買方為此文件指定的參考編號：其採購單或檔案編號。"
+          },
+          "lines": {
+            "label": "項目明細",
+            "fields": {
+              "description": {
+                "label": "項目名稱"
+              },
+              "quantity": {
+                "label": "數量"
+              },
+              "unit": {
+                "label": "單位",
+                "suggestedValues": {
+                  "H87": "件",
+                  "C62": "個",
+                  "HUR": "小時",
+                  "DAY": "天",
+                  "WEE": "週",
+                  "MON": "月",
+                  "ANN": "年",
+                  "KGM": "公斤",
+                  "GRM": "克",
+                  "TNE": "公噸",
+                  "LTR": "公升",
+                  "MTR": "公尺",
+                  "KMT": "公里",
+                  "SET": "套",
+                  "BX": "箱"
+                },
+                "helpText": "數量的計量單位。選擇單位或自行輸入。"
+              },
+              "unitPrice": {
+                "label": "單價"
+              },
+              "vatRate": {
+                "label": "增值稅率",
+                "helpText": "適用於此明細行的增值稅率。"
+              },
+              "discountPercent": {
+                "label": "折扣 %",
+                "helpText": "套用於此明細行的稅前折扣百分比。"
+              },
+              "date": {
+                "label": "工作日期",
+                "helpText": "此明細行項目的實際工作日期（如與文件日期不同）。"
+              },
+              "articleId": {
+                "label": "商品 / 服務"
+              },
+              "option": {
+                "helpText": "將此明細行分組到指定選項下（例如「基本方案」、「進階方案」）。若為單一總價的普通報價單，請留空或為所有明細行填寫相同選項；若設定兩個或以上不同選項，客戶接受報價時可從中選擇其一。",
+                "label": "選項"
+              }
+            }
+          }
+        },
+        "actions": {
+          "save-draft": {
+            "label": "儲存草稿"
+          },
+          "send": {
+            "label": "發送",
+            "params": {
+              "recipient": {
+                "label": "收件人電郵"
+              }
+            }
+          },
+          "convert-to-invoice": {
+            "label": "轉為發票"
+          },
+          "request-deposit": {
+            "label": "要求訂金",
+            "params": {
+              "percent": {
+                "label": "訂金百分比"
+              }
+            }
+          },
+          "request-installments": {
+            "label": "產生分期發票",
+            "params": {
+              "milestones": {
+                "label": "分期階段",
+                "fields": {
+                  "percent": {
+                    "label": "百分比"
+                  },
+                  "dueDate": {
+                    "label": "到期日"
+                  }
+                }
+              }
+            }
+          },
+          "request-signature": {
+            "label": "要求簽署"
+          },
+          "share-link": {
+            "label": "分享連結"
+          },
+          "accept-manually": {
+            "label": "標記為已接受",
+            "params": {
+              "note": {
+                "label": "客戶如何確認接受？"
+              },
+              "option": {
+                "label": "客戶選擇了哪個選項？"
+              },
+              "attachment": {
+                "label": "附件"
+              }
+            }
+          },
+          "delete": {
+            "label": "刪除"
+          },
+          "duplicate": {
+            "label": "複製",
+            "params": {
+              "occurrenceDate": {
+                "helpText": "由排程週期設定，用於重新計算複製文件的日期。手動複製時請留空。",
+                "label": "發生日期"
+              }
+            }
+          }
+        },
+        "statuses": {
+          "draft": "草稿",
+          "sending": "發送中",
+          "sent": "已發送",
+          "send_failed": "發送失敗",
+          "signed": "已簽署",
+          "refused": "已拒絕",
+          "accepted": "已接受"
+        },
+        "widgets": {
+          "quote:draft": {
+            "label": "草稿報價單"
+          },
+          "quote:all": {
+            "label": "所有報價單"
+          },
+          "quote:sent-count": {
+            "label": "已發送報價單"
+          }
+        }
       }
     }
   }

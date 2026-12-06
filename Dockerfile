@@ -111,6 +111,12 @@ RUN groupadd --system --gid 10001 invoicerr \
       /usr/share/nginx/backend/src/.documents-archive /usr/share/nginx/backend/src/.documents-inbound \
  && grep -q '^pid /tmp/nginx.pid;' /etc/nginx/nginx.conf
 
+# Install fonts-noto-cjk for Chinese character support
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends fonts-noto-cjk \
+ && rm -rf /var/lib/apt/lists/* \
+ && fc-cache -f
+
 USER 10001:10001
 
 EXPOSE 80

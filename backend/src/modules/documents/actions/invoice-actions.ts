@@ -413,6 +413,10 @@ export async function resolveInvoiceTransport(
   }
 
   if (!transportId) {
+    const countryCode = await resolveCompanyCountryCode(companyId);
+    if (countryCode === 'HK') {
+      return { transport: transportRegistry.resolve('email'), transportId: 'email' };
+    }
     logger.warn('Invoice "send" blocked: no transport configured for this company', {
       category: 'documents',
       details: { companyId },

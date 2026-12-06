@@ -79,14 +79,18 @@ export class CompanyController {
   @Roles(CompanyRole.OWNER, CompanyRole.ADMIN)
   @RequiresScope('company:write')
   @ApiOperation({
-    summary: 'Refused: number formats cannot be changed',
+    summary: 'Update an unconstrained document number format',
     description:
-      'Always answers 405. Number formats are defined per country and document type; ' +
-      'GET /api/company/number-formats shows which applies and why.',
+      'Updates the pattern for a document type when the company country imposes no numbering constraints; ' +
+      'otherwise answers 405.',
   })
-  @ApiResponse({ status: 405, description: 'Number formats cannot be changed' })
-  updateNumberFormat() {
-    return this.companyService.updateNumberFormat();
+  @ApiResponse({ status: 200, description: 'Number format updated' })
+  @ApiResponse({ status: 405, description: 'Number formats cannot be changed for constrained countries' })
+  updateNumberFormat(
+    @ActiveCompany() companyId: string,
+    @Body() body: { typeId?: unknown; pattern?: unknown },
+  ) {
+    return this.companyService.updateUnconstrainedNumberFormat(companyId, body);
   }
 
   /**

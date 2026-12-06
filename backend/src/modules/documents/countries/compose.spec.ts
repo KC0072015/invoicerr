@@ -94,7 +94,7 @@ describe('countries/compose: section coverage per country (pinned on purpose, se
         'cashRecording',
         'companyProfile',
       ],
-      HK: ['policy', 'identifiers', 'taxSystem'],
+      HK: ['policy', 'identifiers', 'taxSystem', 'countryFields'],
       IT: [
         'policy',
         'identifiers',

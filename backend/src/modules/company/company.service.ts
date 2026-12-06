@@ -26,7 +26,7 @@ import {
   systemEmailFamilyLabel,
 } from '@/mail/system-email-templates';
 import { renderEmailTemplate } from '@/modules/documents/actions/email-template';
-import { formatDocumentNumber } from '@/modules/documents/numbering/format-number';
+import { assertValidNumberPattern, formatDocumentNumber } from '@/modules/documents/numbering/format-number';
 import { periodKeyFor, resolveNumberFormatFor } from '@/modules/documents/numbering/company-number-format';
 import {
   extractTrailingNumber,
@@ -403,6 +403,49 @@ export class CompanyService {
     );
   }
 
+  /**
+   * Allows updating a document number format when the company's country imposes no constraints
+   * on that document type (e.g. Hong Kong). Constrained countries/types still answer 405.
+   */
+  async updateUnconstrainedNumberFormat(
+    companyId: string,
+    body: { typeId?: unknown; pattern?: unknown } | null | undefined,
+  ): Promise<{ typeId: string; pattern: string }> {
+    const typeId = typeof body?.typeId === 'string' ? body.typeId.trim() : '';
+    const pattern = typeof body?.pattern === 'string' ? body.pattern.trim() : '';
+    if (!typeId || !pattern) {
+      throw new BadRequestException('Both "typeId" and "pattern" are required.');
+    }
+
+    const company = await this.loadCompanyNumberingFacts(companyId);
+    const countryCode = resolveCountryCode(company.countryCode, company.country);
+    const formats = countryCode ? defaultCountryPolicyCatalog.numberFormatsFor(countryCode) : undefined;
+    const format = formats?.formats.find((f) => f.typeId === typeId);
+    if (!countryCode || !formats || !format) {
+      throw new BadRequestException(`No document number format is defined for "${typeId}".`);
+    }
+
+    const constraints = constraintsFor(formats, format);
+    if (constraints.length > 0) {
+      this.updateNumberFormat();
+    }
+
+    try {
+      assertValidNumberPattern(pattern, `for "${typeId}"`);
+      formatDocumentNumber(pattern, { number: 1, date: new Date() });
+    } catch (error) {
+      throw new BadRequestException(error instanceof Error ? error.message : 'Invalid number format pattern.');
+    }
+
+    const existing = (company.numberFormats as Record<string, unknown> | null) ?? {};
+    await prisma.company.update({
+      where: { id: companyId },
+      data: { numberFormats: { ...existing, [typeId]: pattern } as Prisma.InputJsonValue },
+    });
+
+    return { typeId, pattern };
+  }
+
   /** The company fields numbering reads (country and stored formats); 404 when it does not exist. */
   private async loadCompanyNumberingFacts(companyId: string) {
     const company = await prisma.company.findUnique({
@@ -662,9 +705,12 @@ export class CompanyService {
     // user, so an unchecked spread would let a caller create an ACTIVE subscription with no customer
     // behind it or connect another tenant's row. See `pickCompanyInput`.
     const picked = pickCompanyInput(data);
+    const resolvedCountry = resolveCountryCode(picked.countryCode, picked.country);
     const newCompany = await prisma.company.create({
       data: {
         ...picked,
+        invoiceTransportId:
+          picked.invoiceTransportId ?? (resolvedCountry === 'HK' ? 'email' : undefined),
         foundedAt: picked.foundedAt ?? new Date(),
         // Blank defaults for fields the simplified onboarding does not collect. `??` rather than a
         // spread after a literal: an explicit `undefined` in the spread would otherwise override the

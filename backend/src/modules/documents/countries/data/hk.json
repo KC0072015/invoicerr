@@ -474,5 +474,35 @@
       "sourceCheckedAt": "2026-12-05"
     },
     "notes": "InvestHK, Tax Basics: https://www.investhk.gov.hk/en/setting-hong-kong/tax-basics/. This profile describes general transaction taxes."
+  },
+  "countryFields": {
+    "countryCode": "HK",
+    "overlays": [
+      {
+        "typeId": "quote",
+        "operations": [
+          { "op": "remove", "path": "lines", "key": "vatRate" }
+        ]
+      },
+      {
+        "typeId": "invoice",
+        "operations": [
+          { "op": "remove", "path": "lines", "key": "vatRate" }
+        ]
+      },
+      {
+        "typeId": "credit-note",
+        "operations": [
+          { "op": "remove", "path": "lines", "key": "vatRate" }
+        ]
+      },
+      {
+        "typeId": "received-invoice",
+        "operations": [
+          { "op": "remove", "path": "lines", "key": "vatRate" }
+        ]
+      }
+    ],
+    "notes": "Hong Kong has no VAT/GST; remove the per-line VAT rate field from document forms."
   }
 }
