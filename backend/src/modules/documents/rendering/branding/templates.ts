@@ -13,6 +13,7 @@ export const DOCUMENT_TEMPLATES = [
   { key: 'classic', label: 'Classic' },
   { key: 'atelier', label: 'Atelier' },
   { key: 'original', label: 'Original (v1)' },
+  { key: 'martin', label: 'Martin' },
 ] as const;
 
 export type DocumentTemplateKey = (typeof DOCUMENT_TEMPLATES)[number]['key'];
@@ -177,6 +178,47 @@ function originalStyleBlock(accentColor: string, companyFontStack: string | null
   </style>`;
 }
 
+/**
+ * Hong Kong trade document style: centered header with heavy rule, crisp bordered tables and meta
+ * box, and Noto Sans TC fallback stack.
+ */
+const MARTIN_STACK = '"Noto Sans TC", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei", sans-serif';
+
+function martinStyleBlock(accentColor: string, companyFontStack: string | null): string {
+  const body = companyFontStack ?? MARTIN_STACK;
+  return `
+  <style data-template-style="martin">
+    body { font-family: ${body}; color: #111; font-size: 13px; line-height: 1.5; }
+    .header { flex-direction: column; align-items: center; text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 14px; gap: 6px; }
+    .document-heading { margin-left: 0; text-align: center; }
+    .document-title { font-size: 20px; font-weight: 800; letter-spacing: 2px; color: #000; }
+    .document-number { font-size: 15px; font-weight: 900; letter-spacing: 1px; color: #000; margin-top: 4px; }
+    .document-meta { color: #333; font-size: 12px; }
+    .parties { gap: 24px; margin-bottom: 15px; }
+    .company-name { font-size: 15px; font-weight: 800; color: #000; }
+    .company-address, .party-identifiers { color: #333; font-size: 12px; }
+    .field-label, .totals-label, .custom-fields-heading { text-transform: none; letter-spacing: 0; font-weight: 700; font-size: 12px; color: #111; }
+    .meta-grid { background: none; border: 1px solid #000; border-radius: 0; padding: 8px 12px; gap: 6px 20px; margin-bottom: 15px; }
+    table { border-collapse: collapse; margin: 14px 0 16px; }
+    thead tr { background: #efefef; border-bottom: none; }
+    th, td { border: 1px solid #000; padding: 6px 8px; }
+    th { color: #111; font-weight: 700; font-size: 12.5px; text-align: center; }
+    td { font-variant-numeric: tabular-nums; color: #111; }
+    .totals-section { width: 44%; margin-left: auto; border: 1.5px solid #000; background: #f9f9f9; padding: 8px 12px; border-radius: 0; }
+    .totals-row { border-bottom: 1px dashed #666; padding: 4px 0; font-size: 13px; }
+    .totals-row.summary { border-top: none; border-bottom: none; font-size: 16px; font-weight: 900; color: #000; padding-top: 6px; }
+    .totals-amount { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .totals-row.summary .totals-amount { font-weight: 900; }
+    .payment-section { margin-top: 14px; gap: 14px; }
+    .payment-qr-section, .payment-methods-section { background: #fff; border: 1px solid #000; border-radius: 0; padding: 8px 12px; }
+    .payment-methods-section { border-left: 3px solid ${accentColor}; }
+    .payment-methods-heading { font-size: 12px; font-weight: 700; color: #111; border-bottom: 1px dashed #666; padding-bottom: 3px; margin-bottom: 5px; }
+    .payment-method-label, .payment-method-line { font-size: 12px; color: #111; }
+    .legal-mentions, .custom-fields-section { border-top: 1px solid #000; margin-top: 16px; padding-top: 8px; }
+    .legal-mention-item { color: #333; font-size: 11.5px; line-height: 1.6; }
+  </style>`;
+}
+
 type TemplateStyleBuilder = (accentColor: string, companyFontStack: string | null) => string;
 
 /** One stylesheet builder per template key: a key added to `DocumentTemplateKey` without an entry
@@ -185,4 +227,5 @@ const TEMPLATE_STYLES = {
   classic: () => '',
   atelier: atelierStyleBlock,
   original: originalStyleBlock,
+  martin: martinStyleBlock,
 } satisfies Record<DocumentTemplateKey, TemplateStyleBuilder>;

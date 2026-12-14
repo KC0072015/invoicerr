@@ -771,7 +771,7 @@ export class CompanyService {
         city: picked.city ?? '',
         phone: picked.phone ?? '',
         email: picked.email ?? '',
-        brandingTemplate: NEW_COMPANY_TEMPLATE,
+        brandingTemplate: resolvedCountry === 'HK' ? 'martin' : NEW_COMPANY_TEMPLATE,
       },
     });
 

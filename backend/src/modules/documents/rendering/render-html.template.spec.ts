@@ -95,4 +95,29 @@ describe('renderDocumentHtml, document template', () => {
     const override = original.slice(original.indexOf('data-template-style="original"'));
     expect(override).not.toMatch(/body\s*\{[^}]*Arial/);
   });
+
+  it('prints the same words with the martin template, only the presentation changes', () => {
+    const classic = renderDocumentHtml(base);
+    const martin = renderDocumentHtml({ ...base, branding: { template: 'martin' } });
+    expect(martin).toContain('data-template-style="martin"');
+    expect(withoutTemplateStyle(martin).trim()).toBe(classic.trim());
+  });
+
+  it('uses Noto Sans TC, bordered #000 tables, #efefef header and accent colour with the martin template', () => {
+    const martin = renderDocumentHtml({
+      ...base,
+      branding: { template: 'martin', accentColor: '#aa3311' },
+    });
+    const override = martin.slice(martin.indexOf('data-template-style="martin"'));
+    expect(override).toMatch(/body\s*\{[^}]*Noto Sans TC/);
+    expect(override).toMatch(/th,\s*td\s*\{[^}]*border:\s*1px solid #000/);
+    expect(override).toMatch(/thead tr\s*\{[^}]*background:\s*#efefef/);
+    expect(override).toMatch(/\.payment-methods-section\s*\{[^}]*border-left:\s*3px solid #aa3311/);
+  });
+
+  it('lets a font the company picked win over Noto Sans TC with the martin template', () => {
+    const martin = renderDocumentHtml({ ...base, branding: { template: 'martin', font: 'lora' } });
+    const override = martin.slice(martin.indexOf('data-template-style="martin"'));
+    expect(override).not.toMatch(/body\s*\{[^}]*Noto Sans TC/);
+  });
 });
