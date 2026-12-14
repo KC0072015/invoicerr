@@ -1291,12 +1291,12 @@ function transportWithModel(id, locale) {
   return `${label} (${STRINGS[locale].transportModel[model]})`;
 }
 
-// The 5 countries kept by the 2026-09-10 prune, plus Algeria (DZ, issue #558). Every one of these
+// The 5 countries kept by the 2026-09-10 prune, plus Algeria (DZ, issue #558) and the United States. Every one of these
 // gets a full two-part narrative page (Part 1 "In plain words" + Part 2 "The details");
 // `unionCountries` below is, as a direct consequence, ALSO exactly this set: there is no country
 // left with data in only some mechanisms and no page at all, unlike the pre-prune matrix, which had
 // rows with no detail page (a thin row for a country nobody had written a narrative for yet).
-const DETAIL_PAGES = ['DE', 'DZ', 'FR', 'IT', 'PL', 'PT'];
+const DETAIL_PAGES = ['DE', 'DZ', 'FR', 'IT', 'PL', 'PT', 'US'];
 
 // =================================================================================================
 // TEXT / MDX HELPERS
@@ -1829,6 +1829,24 @@ function renderCancelSection(cc, locale) {
   return `**${tag}** — ${detail}\n`;
 }
 
+/** The VAT rate catalog table of a country (or the "no catalog" note); appends each rate's quote to `quotes`. */
+function renderVatCatalogLines(vat, locale, quotes) {
+  const S = STRINGS[locale].country;
+  const CS = STRINGS[locale];
+  if (!vat) return ['', `_${S.taxNoCatalogNote}_`];
+  const out = ['', S.taxCatalogIntro, ''];
+  out.push(`| ${S.taxRateColRate} | ${S.taxRateColLabel} | ${S.taxRateColCategory} | ${S.taxRateColProvenance} |`);
+  out.push('|---|---|---|---|');
+  for (const r of vat.rates) {
+    out.push(
+      `| ${formatPercent(r.rate, locale)} | ${cell(r.label)} | ${CS.categories[r.category] ?? r.category} | ` +
+        `${provenanceCell(r.provenance, locale, r.notes)} |`,
+    );
+    quotes.push(provenanceQuoteEntry(`${formatPercent(r.rate, locale)} (${CS.categories[r.category] ?? r.category})`, r.provenance));
+  }
+  return out;
+}
+
 function renderTaxSection(cc, locale, mark) {
   const S = STRINGS[locale].country;
   const CS = STRINGS[locale];
@@ -1860,24 +1878,7 @@ function renderTaxSection(cc, locale, mark) {
   }
   out.push(`- **${S.taxProvenance}**: ${provenanceBlock(fact.provenance, locale, fact.notes)}`);
   const quotes = [provenanceQuoteEntry(S.taxProvenance, fact.provenance)];
-  const vat = vatRates[cc];
-  if (vat) {
-    out.push('');
-    out.push(S.taxCatalogIntro);
-    out.push('');
-    out.push(`| ${S.taxRateColRate} | ${S.taxRateColLabel} | ${S.taxRateColCategory} | ${S.taxRateColProvenance} |`);
-    out.push('|---|---|---|---|');
-    for (const r of vat.rates) {
-      out.push(
-        `| ${formatPercent(r.rate, locale)} | ${cell(r.label)} | ${CS.categories[r.category] ?? r.category} | ` +
-          `${provenanceCell(r.provenance, locale, r.notes)} |`,
-      );
-      quotes.push(provenanceQuoteEntry(`${formatPercent(r.rate, locale)} (${CS.categories[r.category] ?? r.category})`, r.provenance));
-    }
-  } else {
-    out.push('');
-    out.push(`_${S.taxNoCatalogNote}_`);
-  }
+  out.push(...renderVatCatalogLines(vatRates[cc], locale, quotes));
   out.push(renderQuotesBlock(quotes, locale));
   out.push('');
   return out.join('\n');

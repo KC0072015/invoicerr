@@ -11,7 +11,10 @@ import { AddressAutocompleteInput } from "@/components/address-autocomplete-inpu
 import ChannelConnectPrompt from "@/components/channel-connect-prompt"
 import CountryReadinessAlert from "@/components/country-readiness-alert"
 import CountrySelect from "@/components/country-select"
+import { useDisabledSellerCountries } from "@/hooks/use-country-readiness"
 import CurrencySelect from "@/components/currency-select"
+import StateInput from "@/components/state-input"
+import DocumentLocaleSelect from "@/components/document-locale-select"
 import DocumentLanguageSelect from "@/components/document-language-select"
 import { fromMinor, toMinor } from "@/lib/money"
 import CurrencyRatesSettings from "./currency-rates.settings"
@@ -53,7 +56,12 @@ import {
   useReconciliationSettings,
   useSetReconciliationSettings,
 } from "@/hooks/queries"
-import { currencyForCountry } from "@/lib/reference/countries"
+import {
+  currencyForCountry,
+  documentLocaleForCountry,
+  postalCodeRuleForCountry,
+  subdivisionsForCountry,
+} from "@/lib/reference/countries"
 import { typeErrors } from "@/lib/zod-messages"
 import { useGet, usePost } from "@/hooks/use-fetch"
 import { useApiQuery } from "@/hooks/use-api-query"
@@ -66,7 +74,11 @@ import {
 } from "@/hooks/use-required-identifiers"
 import type { Company, ResolvedRevenueSettings } from "@/types"
 import { FieldLabel, fieldHelpId, fieldLockId } from "@/components/ui/field-help"
-import { isProfileAttributeAsked, profileValuesForDisplay } from "./company-profile-values"
+import {
+  derivedProfileValue,
+  isProfileAttributeAsked,
+  profileValuesForDisplay,
+} from "./company-profile-values"
 import {
   profileAttributeHelp,
   profileAttributeLabel,
@@ -127,8 +139,9 @@ function rebaseDefaults<T extends FieldValues>(
 
 export default function CompanySettings() {
   const { t, i18n } = useTranslation()
+  const disabledSellerCountries = useDisabledSellerCountries()
 
-  const companySchema = z.object({
+  const companyFields = z.object({
     name: z
       .string({
         error: typeErrors({ required: t("settings.company.form.company.errors.required") }),
@@ -156,6 +169,8 @@ export default function CompanySettings() {
     // The document-language FALLBACK for a client with no `Client.language` of its own (see
     // DocumentLanguageSelect's own header). `null`/unset falls all the way back to English.
     language: z.string().nullable().optional(),
+    // "" means no document locale: the PDF keeps its plain amounts and dates. Stored as null.
+    documentLocale: z.string().optional(),
     phone: z
       .string()
       .min(8, t("settings.company.form.phone.errors.minLength"))
@@ -244,6 +259,26 @@ export default function CompanySettings() {
       .min(0, t("settings.company.form.reconciliationTolerancePercent.errors.min")),
   })
 
+  const companySchema = companyFields.superRefine((values, ctx) => {
+    const postalCodeRule = postalCodeRuleForCountry(values.countryCode)
+    if (postalCodeRule && !isValidPostalCode(values.postalCode, values.countryCode)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["postalCode"],
+        message: t("settings.company.form.postalCode.errors.countryFormat", {
+          example: postalCodeRule.example,
+        }),
+      })
+    }
+    if (subdivisionsForCountry(values.countryCode) && !values.state?.trim()) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["state"],
+        message: t("settings.company.form.state.errors.required"),
+      })
+    }
+  })
+
   const queryClient = useQueryClient()
   const { data, refetch: refetchCompany } = useApiQuery<Company>(
     queryKeys.company.settings(),
@@ -298,6 +333,7 @@ export default function CompanySettings() {
       country: "",
       countryCode: "",
       language: null,
+      documentLocale: "",
       phone: "",
       email: "",
       iban: "",
@@ -320,11 +356,12 @@ export default function CompanySettings() {
   // The attributes the country asks for right now: a condition follows the value on screen, so a
   // question that stops being relevant disappears without a save. The derived value is rebuilt from
   // the live switch, never from the stored one the server computed its values with.
+  const exemptVatOnScreen = form.watch("exemptVat") === true
   const profileValues = profileValuesForDisplay(
     profileAttributes,
     data?.companyProfileValues,
     form.watch("reportingProfile"),
-    form.watch("exemptVat") === true,
+    exemptVatOnScreen,
   )
   const askedProfileAttributes = profileAttributes.filter((attribute) =>
     isProfileAttributeAsked(attribute, profileValues),
@@ -351,6 +388,7 @@ export default function CompanySettings() {
         description: data.description ?? "",
         addressLine2: data.addressLine2 ?? "",
         state: data.state ?? "",
+        documentLocale: data.documentLocale ?? "",
         // The founding day as STORED, read off the value's own leading day rather than reconstructed
         // from the instant in whatever timezone this browser happens to be in — see
         // `lib/calendar-date.ts`. A row written before that rule existed carries an instant two hours
@@ -536,7 +574,7 @@ export default function CompanySettings() {
                 .filter(
                   (attribute) =>
                     isProfileAttributeAsked(attribute, profileValues) &&
-                    (!attribute.derived || profileValues[attribute.key] === undefined),
+                    derivedProfileValue(attribute, !!values.exemptVat) === undefined,
                 )
                 .map((attribute) => [attribute.key, reportingProfile?.[attribute.key] || null]),
             )
@@ -555,6 +593,7 @@ export default function CompanySettings() {
       companyLaw: toCompanyLawPayload(values.companyLaw),
       // "" means "no reference currency chosen" in the form; stored as null, not an empty string.
       referenceCurrency: values.referenceCurrency?.trim() ? values.referenceCurrency : null,
+      documentLocale: values.documentLocale?.trim() ? values.documentLocale : null,
       // Same "empty means use the computed default, stored as null" convention as referenceCurrency
       // above - see backend's Company.revenueBasis/revenuePeriod comments.
       revenueBasis: values.revenueBasis?.trim() ? values.revenueBasis : null,
@@ -704,7 +743,10 @@ export default function CompanySettings() {
                           form.setValue("countryCode", code)
                           const currency = currencyForCountry(code)
                           if (currency) form.setValue("currency", currency)
+                          const documentLocale = documentLocaleForCountry(code)
+                          if (documentLocale) form.setValue("documentLocale", documentLocale)
                         }}
+                        excludedCodes={disabledSellerCountries}
                         data-cy="company-country-input"
                       />
                     </FormControl>
@@ -1058,11 +1100,17 @@ export default function CompanySettings() {
                 name="state"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t("settings.company.form.state.label")}</FormLabel>
+                    <FormLabel required={!!subdivisionsForCountry(countryCodeValue)}>
+                      {t("settings.company.form.state.label")}
+                    </FormLabel>
                     <FormControl>
-                      <Input
+                      <StateInput
+                        name={field.name}
+                        value={field.value}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        countryCode={countryCodeValue}
                         placeholder={t("settings.company.form.state.placeholder")}
-                        {...field}
                         data-cy="company-state-input"
                       />
                     </FormControl>
@@ -1281,6 +1329,26 @@ export default function CompanySettings() {
 
             <FormField
               control={form.control}
+              name="documentLocale"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel description={t("settings.company.form.documentLocale.description")}>
+                    {t("settings.company.form.documentLocale.label")}
+                  </FormLabel>
+                  <FormControl>
+                    <DocumentLocaleSelect
+                      value={field.value}
+                      onChange={(value) => field.onChange(value)}
+                      data-cy="company-document-locale-select"
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
               name="exemptVat"
               render={({ field }) => (
                 <FormItem className="flex flex-col space-y-3">
@@ -1356,7 +1424,8 @@ export default function CompanySettings() {
               {askedProfileAttributes.map((attribute) => {
                 // Read-only only while the source derives it; otherwise the country is asking a
                 // question the company answers (France's three non-exempt VAT regimes).
-                if (attribute.derived && profileValues[attribute.key] !== undefined) {
+                const derived = derivedProfileValue(attribute, exemptVatOnScreen)
+                if (derived !== undefined) {
                   const fieldId = `company-profile-${attribute.key}-derived`
                   return (
                     <div key={attribute.key} className="space-y-1.5">
@@ -1367,7 +1436,7 @@ export default function CompanySettings() {
                       >
                         {profileAttributeLabel(t, attribute)}
                       </FieldLabel>
-                      <Select value={profileValues[attribute.key] ?? ""} disabled>
+                      <Select value={derived} disabled>
                         <SelectTrigger
                           id={fieldId}
                           className="w-full disabled:opacity-100"

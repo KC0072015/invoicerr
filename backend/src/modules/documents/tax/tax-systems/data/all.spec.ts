@@ -22,7 +22,7 @@ import { ALL_TAX_SYSTEM_FILES } from './all';
 describe('tax-systems/data — coverage', () => {
   it('loads exactly the countries with a tax profile', () => {
     const codes = ALL_TAX_SYSTEM_FILES.map((f) => f.countryCode).sort();
-    expect(codes).toEqual(['DE', 'DZ', 'FR', 'HK', 'IT', 'PL', 'PT']);
+    expect(codes).toEqual(['DE', 'DZ', 'FR', 'HK', 'IT', 'PL', 'PT', 'US']);
   });
 
   it('every shipped file carries a real provenance (already enforced at load time by data/all.ts — this just makes the property explicit)', () => {

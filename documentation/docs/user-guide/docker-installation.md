@@ -45,7 +45,7 @@ skip versions when upgrading: pull the new image and restart.
 ## Quick start
 
 :::danger[The latest tag still points at 1.x for now]
-Until the first CalVer stable release (`26.11.0`) is published, `:latest` is still `v1.4.5c`, and so
+Until the first CalVer stable release (`26.12.0`) is published, `:latest` is still `v1.4.5c`, and so
 is the release GitHub marks as "Latest". The 1.x line has three published security advisories that
 are not patched there and never will be, listed in the project's
 [security policy](https://github.com/invoicerr-app/invoicerr/blob/dev/SECURITY.md#known-unpatched-issues-on-the-current-release-line).
@@ -162,6 +162,13 @@ tag from the [releases page](https://github.com/invoicerr-app/invoicerr/releases
    The app will not boot at all without a reachable Redis — it is not optional, and there is no
    degraded fallback if it is missing.
 
+   An external Redis or Valkey in cluster mode (some managed services run one even with a single
+   node) needs `BULLMQ_PREFIX={bull-invoicerr}` on the `invoicerr` service, or boot fails with
+   `CROSSSLOT Keys in request don't hash to the same slot`. The braces are a hash tag that keeps
+   every key of a queue on one slot. Only a single-node cluster is supported, and the variable is
+   best set before the first boot: jobs waiting under the default `bull` prefix are not moved. See
+   [Redis or Valkey in cluster mode](./kubernetes.md#4-redis) for the details.
+
    The `invoicerr_db_backup` service dumps the database once a day and keeps two weeks of dumps.
    See [Database backups with Docker Compose](./backups.md#database-backups-with-docker-compose) to
    change that, copy the dumps off the host and restore one.
@@ -191,6 +198,15 @@ The repository's [`docker-compose.yml`](https://github.com/invoicerr-app/invoice
 
 `docker compose pull && docker compose up -d` picks up a new image and re-applies pending database
 migrations automatically on the container's next boot — same as any other restart.
+
+Stopping the container (an update, `docker compose down`, `docker stop`) is graceful: nginx stops
+accepting connections and finishes the requests already in progress, for up to 20 seconds, then the
+backend closes its queues and database connections, for up to 10 seconds (`BACKEND_STOP_TIMEOUT`).
+A background job still running after 7 seconds (`SHUTDOWN_HOOK_TIMEOUT_MS`) is left to the queue,
+which runs it again once the next backend or worker is up.
+The example `docker-compose.yml` sets `stop_grace_period: 40s` for that. Keep it if you write your
+own compose file, and pass `-t 40` to a plain `docker stop`: Docker's default of 10 seconds kills the container before a long request (a PDF
+render, an export) can finish.
 
 :::warning[Upgrading from a version with no POSTGRES_PASSWORD]
 Versions before this change hardcoded the database password to `invoicerr`. Postgres only applies
@@ -259,7 +275,12 @@ These are set under the `invoicerr` service's `environment` key.
 | `DEFAULT_LOCALE` | Optional. Instance-wide fallback language (`en`, `fr`, `it`, `pl`, `de`, or `pt`) for any document or system email whose client/company/user never set one of their own — see [Document Language](./document-language.md) for the full cascade. Left unset, everything renders in English exactly as before. |
 | `CHROMIUM_SANDBOX` | Optional, `auto` by default. Whether the Chromium that renders PDFs runs inside its own sandbox, an extra wall between a malicious document and the rest of the container. `auto` uses the sandbox when the kernel and the container runtime allow it, and otherwise renders without it and logs a warning once. `on` refuses to render without it; `off` never uses it. Docker's default seccomp profile blocks the user namespaces the sandbox needs, so `auto` falls back; see [Chromium sandbox](#chromium-sandbox) to turn it on. |
 | `PDF_RENDER_CONCURRENCY` | Optional, `4` by default. How many PDFs one process renders at once; further requests wait their turn. Up to this many Chromium pages stay open between renders so the next one starts faster, which costs memory even when idle. |
+| `DOCUMENT_ACTION_CONCURRENCY` | Optional, `1` by default. How many queued document jobs (sends, transmissions, scheduled documents, background sweeps) one process runs at once. Raising it speeds up sending when most of the time is spent waiting on the mail server or an e-invoicing platform. PDF renders inside that process stay capped by `PDF_RENDER_CONCURRENCY`, and each extra job can hold a database connection, so keep `DATABASE_POOL_MAX` at least this value plus two. With `docker-compose.scale.yml`, it applies per worker container. A value that is not a positive integer falls back to `1` with a warning in the logs. |
+| `JOB_QUEUE_BACKEND` | Optional, `bullmq` by default. Which broker carries background jobs: `bullmq` (on the Redis above) or `nats` (NATS JetStream, see `NATS_URL`). Redis stays required in both cases. Set the same value on every container; jobs still waiting in one broker are not moved when you switch. See the developer guide's job queue page for what `nats` changes. |
+| `NATS_URL` | Only with `JOB_QUEUE_BACKEND=nats`. The NATS server, with JetStream enabled (`nats-server -js`), for example `nats://nats:4222`; several servers separated by commas, credentials allowed in the URL. |
+| `NATS_QUEUE_PREFIX` | Optional, `invoicerr` by default. Prefix of the streams and key-value buckets created on the NATS server; give each instance sharing one server its own. |
 | `SESSION_CACHE_TTL_MS` | Optional, `10000` (10 seconds) by default. How long the API keeps a signed-in session in memory instead of reading it from the database on every request. Sign-outs, company switches and membership or role changes are still seen by the very next request. `0` turns the cache off. |
+| `DISABLED_SELLER_COUNTRIES` | Optional, empty by default. Comma-separated ISO 3166-1 alpha-2 codes of countries this instance does not serve as a company's own country (e.g. `XX,YY`). Such a country is not offered when creating a company or changing its country, and the API refuses it with the error code `SELLER_COUNTRY_DISABLED`. Clients, suppliers and invoices to buyers in that country stay possible. A company already established there keeps reading and exporting its documents, receiving supplier invoices and recording payments, but issuing new documents is refused with the same code. No notice is shown at sign-in: the refusal message appears on the action itself. Left unset, every country with a data file stays available. |
 | `ADDRESS_AUTOCOMPLETE_URL` | Optional, empty by default. Turns on address suggestions (street, house number, postcode, city, country) while typing a client's or your company's address - see [Address autocomplete](#address-autocomplete) below. |
 | `CASH_RECORDING_PUBLISHER_NAME` / `CASH_RECORDING_PUBLISHER_REPRESENTATIVE` / `CASH_RECORDING_PUBLISHER_CITY` / `CASH_RECORDING_MARKETED_SINCE` | Optional. The publisher's details printed on the French payment-records attestation: company name, signatory, city of signature, first marketing date. Left unset, the line stays blank - see [Payment records](./billing/payment-records.md). |
 | `METRICS_ENABLED` / `METRICS_TOKEN` / `OTEL_EXPORTER_OTLP_ENDPOINT` | Optional, off by default. Prometheus metrics and OpenTelemetry traces for a monitoring stack you run yourself - see [Monitoring](./monitoring.md). |

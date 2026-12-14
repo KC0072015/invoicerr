@@ -37,6 +37,8 @@ import {
 import { seedSequenceStart } from '@/modules/documents/numbering/sequence';
 import { constraintsFor, patternViolations } from '@/modules/documents/country-policy/number-formats';
 import { defaultCountryPolicyCatalog } from '@/modules/documents/country-policy/registry';
+import { assertSellerCountryEnabled } from '@/modules/country-readiness/seller-country-availability';
+import { NON_UNION_OSS_TAX_UNION, taxUnionOf } from '@/modules/documents/tax/classification';
 import { guessCountryCode } from '@/utils/country-name-to-iso';
 import {
   applyCompanyProfileInput,
@@ -68,6 +70,7 @@ import { companyMemberIds } from '@/modules/company/company-member-ids';
 import { loadPaymentTerms } from '@/modules/company/payment-terms/load-payment-terms';
 import { NEW_COMPANY_TEMPLATE } from '@/modules/documents/rendering/branding/templates';
 import { appOrigin } from '@/utils/app-origin';
+import { InvalidDocumentLocaleError, normalizeDocumentLocale } from '@/utils/document-locale';
 
 /**
  * One system email template as the settings routes hand it over: the signature request and the
@@ -114,6 +117,7 @@ type PickedCompanyInput = Pick<
   | 'country'
   | 'countryCode'
   | 'language'
+  | 'documentLocale'
   | 'phone'
   | 'email'
   | 'iban'
@@ -123,6 +127,7 @@ type PickedCompanyInput = Pick<
   | 'approvalThresholdMinor'
   | 'remindersEnabled'
   | 'distanceSalesRegime'
+  | 'nonUnionOssMemberState'
   | 'revenueBasis'
   | 'revenuePeriod'
   | 'quoteDueDays'
@@ -144,6 +149,37 @@ function normalizeDistanceSalesRegime(value: string | null | undefined): string 
     throw new BadRequestException(
       `distanceSalesRegime must be "ORIGIN" or "DESTINATION" (or empty to leave it undeclared), not ` +
         `"${value}".`,
+    );
+  }
+  return normalized;
+}
+
+function normalizeCompanyDocumentLocale(value: string | null | undefined): string | null | undefined {
+  try {
+    return normalizeDocumentLocale(value);
+  } catch (error) {
+    if (error instanceof InvalidDocumentLocaleError) throw new BadRequestException(error.message);
+    throw error;
+  }
+}
+
+/**
+ * `nonUnionOssMemberState` is the ISO code of a Member State of the union that runs the non-Union
+ * One-Stop-Shop scheme (the Member State of identification of that registration), or nothing. Read
+ * from the tax-unions table, never from a list written here. A code outside that union would be stored
+ * and then ignored by the tax engine, leaving the company believing it declared a registration that
+ * changes nothing. A company established inside the union may store one too: the engine only reads it
+ * for a seller established outside, which is the scheme's own condition (art. 358a(1)).
+ * `undefined` keeps the column, null or blank clears it.
+ */
+function normalizeNonUnionOssMemberState(value: string | null | undefined): string | null | undefined {
+  if (value === undefined) return undefined;
+  if (value === null || value.trim() === '') return null;
+  const normalized = value.trim().toUpperCase();
+  if (!/^[A-Z]{2}$/.test(normalized) || taxUnionOf(normalized) !== NON_UNION_OSS_TAX_UNION) {
+    throw new BadRequestException(
+      `nonUnionOssMemberState must be the ISO code of an ${NON_UNION_OSS_TAX_UNION} Member State (or empty ` +
+        `when the company is not registered for the non-Union One-Stop-Shop scheme), not "${value}".`,
     );
   }
   return normalized;
@@ -231,6 +267,7 @@ export function pickCompanyInput(
     country: input.country,
     countryCode: input.countryCode,
     language: input.language,
+    documentLocale: normalizeCompanyDocumentLocale(input.documentLocale),
     phone: input.phone,
     email: input.email,
     iban: input.iban,
@@ -240,6 +277,7 @@ export function pickCompanyInput(
     approvalThresholdMinor: input.approvalThresholdMinor,
     remindersEnabled: input.remindersEnabled,
     distanceSalesRegime: normalizeDistanceSalesRegime(input.distanceSalesRegime),
+    nonUnionOssMemberState: normalizeNonUnionOssMemberState(input.nonUnionOssMemberState),
     revenueBasis: normalizeRevenueBasis(input.revenueBasis),
     revenuePeriod: normalizeRevenuePeriod(input.revenuePeriod),
     quoteDueDays: normalizeDueDays('quoteDueDays', input.quoteDueDays),
@@ -344,6 +382,17 @@ export class CompanyService {
     const existingCompany = await prisma.company.findUnique({ where: { id: companyId } });
     if (!existingCompany) {
       throw new NotFoundException('Company not found');
+    }
+
+    // Only a move INTO a disabled country is refused: a company already established there keeps
+    // editing its other settings.
+    const existingCountry = resolveCountryCode(existingCompany.countryCode, existingCompany.country);
+    const nextCountry = resolveCountryCode(
+      rest.countryCode === null ? null : (rest.countryCode ?? existingCompany.countryCode),
+      rest.country ?? existingCompany.country,
+    );
+    if (nextCountry !== existingCountry) {
+      assertSellerCountryEnabled(nextCountry);
     }
 
     // Explicit allow-list, never `...rest`: no request validation runs at runtime, so `rest` is raw
@@ -694,6 +743,8 @@ export class CompanyService {
   // company.
   async createCompany(userId: string, editCompanyDto: EditCompanyDto) {
     const { identifiers, ...data } = editCompanyDto;
+
+    assertSellerCountryEnabled(resolveCountryCode(data.countryCode, data.country));
 
     // Checked before the row exists: `upsertPartyIdentifiers` needs a companyId, and a refusal after
     // create would leave an orphan company and its OWNER membership behind.

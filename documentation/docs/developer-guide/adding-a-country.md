@@ -665,6 +665,21 @@ Switzerland) and for one whose language documents cannot be rendered in: a sugge
 a guess, or would fall back to English at render time anyway. The accessor also ignores any value
 outside `DOCUMENT_LANGUAGE_CODES`.
 
+Three more optional fields shape addresses and documents, all read through the same module:
+
+- `documentLocale`: the BCP 47 locale (`en-US`) filled into the company's **Number and date format**
+  when the country is picked (`documentLocaleForCountry`). The backend stores it on
+  `Company.documentLocale` and formats PDF amounts and dates with it; `null` keeps the plain format.
+- `postalCode`: `{ "pattern", "example" }`, an anchored regular expression every postal code of the
+  country must match, and the codes shown in the error (`postalCodeRuleForCountry`). The client form,
+  the company settings and the onboarding enforce it; a country without one keeps the loose check.
+- `frontend/src/lib/reference/subdivisions.json`: the states or provinces of a country, as
+  `{ "code", "name" }` with the code printed in an address (`subdivisionsForCountry`). A country listed
+  there gets a picker instead of a free-text field, and the state becomes required for a company.
+
+On the PDF, an address with a state prints its locality as `City, ST ZIP`; one without keeps
+`ZIP City`.
+
 `frontend/src/lib/reference/countries.spec.ts` keeps the file honest: every country the picker offers
 has a currency the currency picker offers, and for every `countries/data/<cc>.json` the currency
 equals that country's `domesticInvoiceCurrency`, or else its `vatCurrency` national currency. Adding
@@ -847,7 +862,7 @@ comments explaining exactly why each field exists. A few shapes worth knowing up
   Weblate. A new `platformId` needs both keys; without an `explanation` the row has no `?`.
 
 - `companyProfile` attributes answer only when they are relevant. `askedWhen` names another attribute of the same file and the values that make this one apply, `{ "vatRegime": ["NORMAL"] }`, and a condition naming an attribute or a value the file does not declare is refused at load. An attribute the company does not answer declares `derived` instead, `{ "source": "exemptVat", "whenTrue": "FRANCHISE", "whenFalse": "NORMAL" }`: the settings screen shows it read-only and the API refuses a declared value for it.
-- `codeLists` is one array of lists, each with a camelCase `id`, an English `label`, a `provenance` and a non-empty `entries` array. An entry carries a `code`, a `label` and, when it answers only part of the input, a `when` object of input keys and the values they must take. A duplicate list id, a duplicate code inside one list and an empty list are refused at load. Read a list only through `code-lists/lookup.ts`: it answers the first entry whose conditions all hold and throws `UnmappedCodeError` when none does, so a code a declaration must send is never defaulted. Italy ships the two FatturaPA tables, `fatturaPaNatura` and `fatturaPaRegimeFiscale`, and Germany the Zusammenfassende Meldung `zmUmsatzart` and Poland the VAT-UE summary return parts `vatUePart`, selected by an `operation` input. Portugal ships `ptAtTaxCode`, selected by a `rate` input, and it is the first list a declaration reads: the `pt-at` provider takes each declared `TaxCode` from it.
+- `codeLists` is one array of lists, each with a camelCase `id`, an English `label`, a `provenance` and a non-empty `entries` array. An entry carries a `code`, a `label` and, when it answers only part of the input, a `when` object of input keys and the values they must take. A duplicate list id, a duplicate code inside one list and an empty list are refused at load. Read a list only through `code-lists/lookup.ts`: it answers the first entry whose conditions all hold and throws `UnmappedCodeError` when none does, so a code a declaration must send is never defaulted. Italy ships the two FatturaPA tables, `fatturaPaNatura` and `fatturaPaRegimeFiscale`, and Germany the Zusammenfassende Meldung `zmUmsatzart` and Poland the VAT-UE summary return parts `vatUePart`, selected by an `operation` input. Portugal ships `ptAtTaxCode`, selected by a `rateCategory` input (the `vatRates` category of the declared rate), and `ptAtTaxExemptionCode`, selected by a `category` and a `reason` input; they were the first lists a declaration reads: the `pt-at` provider takes each declared `TaxCode` and `TaxExemptionCode` from them.
 
 - `companyLookup` lists provider ids (`"providers": ["fr-recherche-entreprises", "eu-vies"]`, each the
   `id` of a provider registered in `company-lookup/registry.ts#buildDefaultProviders`) and an
