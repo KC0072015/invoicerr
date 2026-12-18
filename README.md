@@ -11,7 +11,7 @@ Host it yourself: quotes, invoices, payments and the paperwork that follows, inc
 
 ![Dashboard](./documentation/static/img/readme/dashboard.webp)
 
-## What you get
+## What you getA
 
 - Quotes, invoices, credit notes, purchase orders, goods receipts, expenses and received invoices —
   one document engine, one lifecycle, one list and detail screen for every type.
